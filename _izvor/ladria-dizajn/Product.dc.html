@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>L'ADRIA – Eye Patches</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0E1E2B;background:#F7F3EC}
+a{color:#0E1E2B}a:hover{color:#2F6F7E}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+</style>
+</helmet>
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #0E1E2B; background: #F7F3EC">
+
+<a href="Shop.dc.html" style="display: block; background: #0E1E2B; color: #F7F3EC; text-align: center; padding: 10px 16px; font-size: 14px; letter-spacing: 0.04em; text-decoration: none">Black Friday vikend ponuda — 100% shopa sniženo do 50%</a>
+<header style="background: #F7F3EC; border-bottom: 1px solid #E2DACB">
+<div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 600; letter-spacing: 0.14em; text-decoration: none; color: #0E1E2B">L'ADRIA</a>
+<nav aria-label="Glavni izbornik" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="8"><a href="{{n.href}}" style="text-decoration: none">{{n.label}}</a></sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+<span>HR / EN</span>
+<button type="button" aria-label="Pretraži" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 0; cursor: pointer; color: #0E1E2B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<a href="#" style="text-decoration: none">Moj račun</a>
+<a href="#" style="text-decoration: none; font-weight: 500">Košarica (0)</a>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 24px 24px 0; font-size: 13px; color: #5B6670"><a href="Main.dc.html" style="color: #5B6670">Početna</a> / Eye Patches</div>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="aspect-ratio: 1 / 1; background: #E7E0D3; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #4A5560; font-size: 14px">Glavna slika: Ladria-Eyepatches.png</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{thumbs}}" as="t" hint-placeholder-count="4"><div style="aspect-ratio: 1 / 1; background: #E7E0D3; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #4A5560; font-size: 12px">{{t}}</div></sc-for>
+</div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: 56px; line-height: 1">Eye Patches</h1>
+<span style="font-size: 14px; color: #5B6670">★ 4.8 · 1115 recenzija</span>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px">
+<span style="font-size: 28px; font-weight: 600">€29,90</span>
+<span style="font-size: 15px; color: #2F6F7E; font-weight: 500">Loyalty cijena €17,94</span>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.5">Gelasti jastučići natopljeni revitalizirajućim serumom</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{benefits}}" as="b" hint-placeholder-count="5"><li style="font-size: 13px; padding: 6px 12px; background: #E9F0F1; border-radius: 999px">{{b}}</li></sc-for>
+</ul>
+<p style="margin: 0; font-size: 15px; line-height: 1.7; color: #3B4752">L'ADRIA Eye Patches kroz opuštajući morski ritual… [NASTAVAK OPISA]. Za najbolji rezultat nastavite s Eye Cream.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; font-weight: 500">Izaberi veličinu</span>
+<div style="display: flex; gap: 8px"><button type="button" style="min-height: 44px; padding: 0 20px; border: 2px solid #0E1E2B; background: #FFFFFF; border-radius: 4px; font: inherit; font-weight: 500">70 kom</button></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; align-items: center; border: 1px solid #C9BFAE; border-radius: 4px; background: #FFFFFF">
+<button type="button" aria-label="Smanji količinu" onClick="{{dec}}" style="width: 44px; height: 48px; border: 0; background: none; font-size: 20px; cursor: pointer; color: #0E1E2B">−</button>
+<span style="min-width: 32px; text-align: center; font-weight: 500">{{qty}}</span>
+<button type="button" aria-label="Povećaj količinu" onClick="{{inc}}" style="width: 44px; height: 48px; border: 0; background: none; font-size: 20px; cursor: pointer; color: #0E1E2B">+</button>
+</div>
+<button type="button" style="flex: 1 1 220px; min-height: 48px; background: #0E1E2B; color: #F7F3EC; border: 0; border-radius: 4px; font: inherit; font-weight: 500; cursor: pointer">Dodaj u košaricu</button>
+</div>
+<ul style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{attrs}}" as="a" hint-placeholder-count="11"><li style="font-size: 12px; padding: 5px 10px; border: 1px solid #C9BFAE; border-radius: 999px; color: #3B4752">{{a}}</li></sc-for>
+</ul>
+
+<div style="border-top: 1px solid #E2DACB; margin-top: 8px">
+<sc-for list="{{acc}}" as="s" hint-placeholder-count="8">
+<details style="border-bottom: 1px solid #E2DACB">
+<summary style="min-height: 52px; display: flex; align-items: center; justify-content: space-between; font-weight: 500; cursor: pointer; list-style: none">{{s.title}}<span aria-hidden="true">+</span></summary>
+<p style="margin: 0 0 16px; font-size: 14px; line-height: 1.7; color: #3B4752">{{s.body}}</p>
+</details>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E2DACB; border-bottom: 1px solid #E2DACB">
+<div style="max-width: 1320px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 40px">1115 Recenzije</h2>
+<span style="font-size: 48px; font-weight: 600; font-family: 'Cormorant Garamond', Georgia, serif">4.8</span>
+<span style="font-size: 14px; color: #5B6670">od 5 · prosječna ocjena</span>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{dist}}" as="d" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+<span style="width: 28px">{{d.stars}}★</span>
+<div style="flex: 1; height: 8px; background: #EFE9DE; border-radius: 4px; overflow: hidden"><div style="{{d.bar}}"></div></div>
+<span style="width: 40px; text-align: right; color: #5B6670">{{d.pct}}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 2 1 380px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<blockquote style="margin: 0; padding: 20px; background: #F7F3EC; border-radius: 8px"><span style="font-size: 13px; color: #5B6670">★★★★★</span><p style="margin: 8px 0 0; font-weight: 500">Odlični! :)</p></blockquote>
+<blockquote style="margin: 0; padding: 20px; background: #F7F3EC; border-radius: 8px"><span style="font-size: 13px; color: #5B6670">★★★★★</span><p style="margin: 8px 0 0; font-weight: 500">Top proizvod</p></blockquote>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 64px 24px 24px">
+<h2 style="margin: 0 0 24px; font-size: 36px">Idealna kombinacija za njegu okoloočnog područja</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: #FFFFFF; border: 1px solid #E2DACB; border-radius: 8px; padding: 24px">
+<div style="width: 140px; aspect-ratio: 1 / 1; background: #E7E0D3; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #4A5560; font-size: 12px">Eye Cream</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 18px">Eye Cream</span><span style="color: #3B4752">Dubinski njegujuća morska okoloočna krema</span><span style="font-weight: 600">€28,90</span></div>
+<a href="Shop.dc.html" style="font-weight: 500">Pogledaj sve setove</a>
+</div>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 40px 24px 80px">
+<h2 style="margin: 0 0 24px; font-size: 36px">Proizvodi s kojima ne možete pogriješiti</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px">
+<sc-for list="{{related}}" as="p" hint-placeholder-count="4">
+<article style="background: #FFFFFF; border: 1px solid #E2DACB; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+<a href="Product.dc.html" style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; background: #E7E0D3; color: #4A5560; font-size: 13px; text-decoration: none">Fotografija proizvoda</a>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
+<span style="font-size: 13px; color: #5B6670">★ {{p.rating}}</span>
+<a href="Product.dc.html" style="font-weight: 500; text-decoration: none">{{p.name}}</a>
+<span style="font-weight: 600">{{p.price}}</span>
+<button type="button" style="margin-top: auto; min-height: 44px; background: #0E1E2B; color: #F7F3EC; border: 0; border-radius: 4px; font: inherit; font-weight: 500; cursor: pointer">Dodaj u košaricu</button>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<footer style="background: #0E1E2B; color: #F7F3EC">
+<div style="max-width: 1320px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 600; letter-spacing: 0.14em">L'ADRIA</span>
+<h3 style="margin: 8px 0 0; font-size: 26px; color: #F7F3EC">Pretplati se na naš newsletter</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<label for="nl-prod" style="position: absolute; left: -9999px">E-mail adresa</label>
+<input id="nl-prod" type="email" placeholder="E-mail adresa" style="flex: 1 1 180px; min-height: 44px; padding: 0 12px; border: 1px solid #3A5163; background: transparent; color: #F7F3EC; border-radius: 4px; font: inherit">
+<button type="button" style="min-height: 44px; padding: 0 20px; background: #F7F3EC; color: #0E1E2B; border: 0; border-radius: 4px; font: inherit; font-weight: 500; cursor: pointer">Pretplati se</button>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #B9C2CA">Pretplatom prihvaćate Politiku privatnosti.</p>
+</div>
+<div><h4 style="margin: 0 0 16px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C2CA">Izbornik</h4>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><sc-for list="{{footMenu}}" as="f" hint-placeholder-count="14"><li><a href="{{f.href}}" style="color: #F7F3EC; text-decoration: none">{{f.label}}</a></li></sc-for></ul></div>
+<div><h4 style="margin: 0 0 16px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C2CA">Uvjeti</h4>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><sc-for list="{{legal}}" as="f" hint-placeholder-count="7"><li><a href="#" style="color: #F7F3EC; text-decoration: none">{{f}}</a></li></sc-for></ul></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><h4 style="margin: 0 0 8px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C2CA">Pratite nas</h4>
+<a href="https://www.facebook.com/ladria.cosmetics" style="color: #F7F3EC; text-decoration: none">Facebook</a>
+<a href="https://www.instagram.com/ladria.cosmetics" style="color: #F7F3EC; text-decoration: none">Instagram</a>
+<a href="https://www.tiktok.com/@ladria.cosmetics" style="color: #F7F3EC; text-decoration: none">TikTok</a>
+<a href="mailto:info@ladria.eu" style="color: #F7F3EC; text-decoration: none; margin-top: 12px">info@ladria.eu</a>
+<a href="tel:+38515510645" style="color: #F7F3EC; text-decoration: none">+385 1 5510 645</a>
+</div>
+</div>
+<div style="max-width: 1320px; margin: 0 auto; padding: 24px; border-top: 1px solid #23394B; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #B9C2CA">
+<span>© 2026 L'ADRIA. Sva prava pridržana.</span>
+<span>Visa · Mastercard · Maestro · Visa Secure · Mastercard Identity Check</span>
+<span>Powered by layer.agency</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { qty: 1 }; }
+  renderVals() {
+    const dist = [[5, 84], [4, 9], [3, 4], [2, 1], [1, 1]].map((d) => ({ stars: d[0], pct: d[1] + '%', bar: 'height: 100%; width: ' + d[1] + '%; background: #2F6F7E' }));
+    return {
+      qty: this.state.qty,
+      inc: () => this.setState({ qty: this.state.qty + 1 }),
+      dec: () => this.setState({ qty: Math.max(1, this.state.qty - 1) }),
+      nav: [
+        { label: 'Shop', href: 'Shop.dc.html' }, { label: 'Tip kože', href: 'Shop.dc.html' },
+        { label: 'Problematika', href: 'Shop.dc.html' }, { label: 'Vrsta proizvoda', href: 'Shop.dc.html' },
+        { label: 'Setovi', href: 'Shop.dc.html' }, { label: 'Body line', href: '#' },
+        { label: 'O nama', href: 'About.dc.html' }, { label: 'Blog', href: 'Blog.dc.html' }
+      ],
+      thumbs: ['Slika 1', 'Slika 2', 'Slika 3', 'Slika 4'],
+      benefits: ['Smanjuje podbuhlost', 'Lifting efekt', 'Dubinska hidratacija', 'Umiruje', 'Ugodno hladi'],
+      attrs: ['Svi tipovi kože', 'Hidratacija', 'Anti-age', 'Osjetljiva koža', 'Ujutro', 'Navečer', 'Ispod očiju', 'Bez okrutnosti', 'Dermatološki testirano', 'Bez glutena', 'Posvajamo dupine'],
+      acc: [
+        { title: 'Detaljan opis', body: '[DETALJAN OPIS PROIZVODA]' },
+        { title: 'Ključni sastojci', body: 'Grupirano po djelovanju: Regeneracija · Lifting efekt · Hidratacija · Smanjenje tamnih mrlja i otečenosti · Umirivanje.' },
+        { title: 'Miris', body: '[OPIS MIRISA]' },
+        { title: 'Sastojci', body: '[PUNI INCI POPIS]' },
+        { title: 'Uputa za uporabu', body: 'Jastučiće ostavite djelovati 20 minuta. Izbjegavajte kontakt s očima.' },
+        { title: 'Ne sadrži', body: '[POPIS]' },
+        { title: 'Ambalaža', body: '[OPIS AMBALAŽE]' },
+        { title: 'Video kutak', body: '[VIDEO]' }
+      ],
+      dist: dist,
+      related: [
+        { name: 'Eye Cream', price: '€28,90', rating: '4.8' }, { name: 'Regenerative Cream', price: '€23,90', rating: '4.8' },
+        { name: 'Instant Revitalizing Serum', price: '€24,90', rating: '4.8' }, { name: 'Restorative Mist', price: '€21,90', rating: '4.9' }
+      ],
+      footMenu: [
+        { label: 'Svi proizvodi', href: 'Shop.dc.html' }, { label: 'Setovi', href: 'Shop.dc.html' },
+        { label: 'O nama', href: 'About.dc.html' }, { label: 'Blog', href: 'Blog.dc.html' },
+        { label: 'Mediji', href: '#' }, { label: 'Kontakt', href: '#' },
+        { label: 'Favoriti prijatelja brenda', href: '#' }, { label: 'Prodajna mjesta', href: '#' },
+        { label: 'Loyalty program', href: '#' }, { label: 'Uskoro u prodaji', href: '#' },
+        { label: 'Suradnja s brendom', href: '#' }, { label: 'Karijere', href: '#' },
+        { label: 'Cjenik', href: '#' }, { label: 'Preuzmi naš katalog', href: '#' }
+      ],
+      legal: ['EU Projekti', 'Izjava o kolačićima', 'Politika privatnosti', 'Opći uvjeti i odredbe', 'Plaćanje i dostava', 'Povrat i reklamacija', 'Obrazac za odustanak']
+    };
+  }
+}
+</script>
+</body>
+</html>

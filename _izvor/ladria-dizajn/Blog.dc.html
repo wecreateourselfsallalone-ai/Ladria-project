@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>L'ADRIA – Blog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0E1E2B;background:#F7F3EC}
+a{color:#0E1E2B}a:hover{color:#2F6F7E}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+</style>
+</helmet>
+<div style="width: 100%; font-family: Inter, system-ui, sans-serif; color: #0E1E2B; background: #F7F3EC">
+
+<a href="Shop.dc.html" style="display: block; background: #0E1E2B; color: #F7F3EC; text-align: center; padding: 10px 16px; font-size: 14px; letter-spacing: 0.04em; text-decoration: none">Black Friday vikend ponuda — 100% shopa sniženo do 50%</a>
+<header style="background: #F7F3EC; border-bottom: 1px solid #E2DACB">
+<div style="max-width: 1320px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 600; letter-spacing: 0.14em; text-decoration: none; color: #0E1E2B">L'ADRIA</a>
+<nav aria-label="Glavni izbornik" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="8"><a href="{{n.href}}" style="text-decoration: none">{{n.label}}</a></sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+<span>HR / EN</span>
+<button type="button" aria-label="Pretraži" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 0; cursor: pointer; color: #0E1E2B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<a href="#" style="text-decoration: none">Moj račun</a>
+<a href="#" style="text-decoration: none; font-weight: 500">Košarica (0)</a>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 24px 24px 0; font-size: 13px; color: #5B6670"><a href="Main.dc.html" style="color: #5B6670">Početna</a> / Blog</div>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 24px 24px 48px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 64px">Edukativni kutak</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #3B4752; max-width: 720px">Savjeti, trikovi i zanimljivosti koji vam pomažu odabrati pravu rutinu njege — od skin fastinga do bakuchiola.</p>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 0 24px 96px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 40px 32px">
+<sc-for list="{{posts}}" as="b" hint-placeholder-count="9">
+<article style="display: flex; flex-direction: column; gap: 12px">
+<div style="aspect-ratio: 3 / 2; background: #E7E0D3; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #4A5560; font-size: 13px">Naslovna slika članka</div>
+<span style="font-size: 13px; color: #5B6670">{{b.date}}</span>
+<h2 style="margin: 0; font-size: 26px; line-height: 1.25">{{b.title}}</h2>
+<a href="#" style="font-weight: 500; font-size: 14px">Pročitaj više</a>
+</article>
+</sc-for>
+</div>
+</section>
+
+<footer style="background: #0E1E2B; color: #F7F3EC">
+<div style="max-width: 1320px; margin: 0 auto; padding: 64px 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 600; letter-spacing: 0.14em">L'ADRIA</span>
+<h3 style="margin: 8px 0 0; font-size: 26px; color: #F7F3EC">Pretplati se na naš newsletter</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<label for="nl-blog" style="position: absolute; left: -9999px">E-mail adresa</label>
+<input id="nl-blog" type="email" placeholder="E-mail adresa" style="flex: 1 1 180px; min-height: 44px; padding: 0 12px; border: 1px solid #3A5163; background: transparent; color: #F7F3EC; border-radius: 4px; font: inherit">
+<button type="button" style="min-height: 44px; padding: 0 20px; background: #F7F3EC; color: #0E1E2B; border: 0; border-radius: 4px; font: inherit; font-weight: 500; cursor: pointer">Pretplati se</button>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #B9C2CA">Pretplatom prihvaćate Politiku privatnosti.</p>
+</div>
+<div><h4 style="margin: 0 0 16px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C2CA">Izbornik</h4>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><sc-for list="{{footMenu}}" as="f" hint-placeholder-count="14"><li><a href="{{f.href}}" style="color: #F7F3EC; text-decoration: none">{{f.label}}</a></li></sc-for></ul></div>
+<div><h4 style="margin: 0 0 16px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C2CA">Uvjeti</h4>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px"><sc-for list="{{legal}}" as="f" hint-placeholder-count="7"><li><a href="#" style="color: #F7F3EC; text-decoration: none">{{f}}</a></li></sc-for></ul></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px"><h4 style="margin: 0 0 8px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #B9C2CA">Pratite nas</h4>
+<a href="https://www.facebook.com/ladria.cosmetics" style="color: #F7F3EC; text-decoration: none">Facebook</a>
+<a href="https://www.instagram.com/ladria.cosmetics" style="color: #F7F3EC; text-decoration: none">Instagram</a>
+<a href="https://www.tiktok.com/@ladria.cosmetics" style="color: #F7F3EC; text-decoration: none">TikTok</a>
+<a href="mailto:info@ladria.eu" style="color: #F7F3EC; text-decoration: none; margin-top: 12px">info@ladria.eu</a>
+<a href="tel:+38515510645" style="color: #F7F3EC; text-decoration: none">+385 1 5510 645</a>
+</div>
+</div>
+<div style="max-width: 1320px; margin: 0 auto; padding: 24px; border-top: 1px solid #23394B; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #B9C2CA">
+<span>© 2026 L'ADRIA. Sva prava pridržana.</span>
+<span>Visa · Mastercard · Maestro · Visa Secure · Mastercard Identity Check</span>
+<span>Powered by layer.agency</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      nav: [
+        { label: 'Shop', href: 'Shop.dc.html' }, { label: 'Tip kože', href: 'Shop.dc.html' },
+        { label: 'Problematika', href: 'Shop.dc.html' }, { label: 'Vrsta proizvoda', href: 'Shop.dc.html' },
+        { label: 'Setovi', href: 'Shop.dc.html' }, { label: 'Body line', href: '#' },
+        { label: 'O nama', href: 'About.dc.html' }, { label: 'Blog', href: 'Blog.dc.html' }
+      ],
+      posts: [
+        { date: '21/10/2026', title: "Mekše, glađe i sjajnije usne: upoznajte L'ADRIA Lip Care DUO" },
+        { date: '02/10/2026', title: 'Kako smanjiti utjecaj stresa na kožu? Upoznajte Stress Less KIT' },
+        { date: '14/09/2026', title: 'Biljka koja cvjeta noću: kako primorski žilj s jadranskih obala pomaže u borbi protiv pigmentacijskih mrlja' },
+        { date: '14/09/2026', title: '5 grešaka zbog kojih je koža dehidrirana iako koristite hidratantnu kremu' },
+        { date: '14/08/2026', title: 'Jedna maska nije dovoljna: upoznajte masking' },
+        { date: '12/06/2026', title: 'Morske alge u kozmetici — tajna hidratacije iz dubina Jadrana' },
+        { date: '10/06/2026', title: 'Što nakon dana na suncu? After sun rutina koja stvarno ima smisla.' },
+        { date: '17/04/2026', title: 'Vitamin C nije poželjan ljeti: istina ili mit?' },
+        { date: '27/03/2026', title: 'Mali proizvodi, velika zaštita: tvoj vodič za ljetnu skin-care rutinu' }
+      ],
+      footMenu: [
+        { label: 'Svi proizvodi', href: 'Shop.dc.html' }, { label: 'Setovi', href: 'Shop.dc.html' },
+        { label: 'O nama', href: 'About.dc.html' }, { label: 'Blog', href: 'Blog.dc.html' },
+        { label: 'Mediji', href: '#' }, { label: 'Kontakt', href: '#' },
+        { label: 'Favoriti prijatelja brenda', href: '#' }, { label: 'Prodajna mjesta', href: '#' },
+        { label: 'Loyalty program', href: '#' }, { label: 'Uskoro u prodaji', href: '#' },
+        { label: 'Suradnja s brendom', href: '#' }, { label: 'Karijere', href: '#' },
+        { label: 'Cjenik', href: '#' }, { label: 'Preuzmi naš katalog', href: '#' }
+      ],
+      legal: ['EU Projekti', 'Izjava o kolačićima', 'Politika privatnosti', 'Opći uvjeti i odredbe', 'Plaćanje i dostava', 'Povrat i reklamacija', 'Obrazac za odustanak']
+    };
+  }
+}
+</script>
+</body>
+</html>

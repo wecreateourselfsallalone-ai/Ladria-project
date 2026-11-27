@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L’ADRIA — Prirodna kozmetika iz Jadrana</title>
+  <meta name="description" content="L'ADRIA — prirodna kozmetika inspirirana Jadranskim morem. Osobni redizajn, prototip.">
+  <meta name="theme-color" content="#0E1E2B">
+  <script>
+    /* Prije iscrtavanja: skrij elemente za animaciju i pokrij ekran ako dolazimo s prijelazom */
+    (function () {
+      var d = document.documentElement;
+      var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!rm) { d.classList.add("js-anim"); setTimeout(function () { d.classList.remove("js-anim"); }, 6000); }
+      try { if (!rm && sessionStorage.getItem("ladria-pt")) d.classList.add("pt-in"); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+        "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs",
+        "vanilla-tilt": "https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/lib/vanilla-tilt.es2015.js"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="home">
+  <div class="pt" data-pt aria-hidden="true">
+    <svg class="pt-wave pt-wave--top" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 45 C 240 0 480 90 720 45 S 1200 0 1440 45 S 1920 90 2160 45 S 2640 0 2880 45 V90 H0 Z"/></svg>
+    <span class="pt-logo">L’ADRIA</span>
+    <svg class="pt-wave pt-wave--bottom" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 45 C 240 0 480 90 720 45 S 1200 0 1440 45 S 1920 90 2160 45 S 2640 0 2880 45 V90 H0 Z"/></svg>
+  </div>
+  <div data-shell="header"></div>
+
+  <main id="main">
+    <!-- ===== Hero: more + zaron ===== -->
+    <section class="hero" id="hero" data-section="hero-sea" data-header-theme="light" aria-labelledby="hero-title">
+      <div class="hero-fallback" aria-hidden="true"></div>
+      <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow" data-reveal>L’ADRIA Black Friday</span>
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-line" data-reveal="chars">100% shopa</span>
+            <span class="hero-line hero-line--em" data-reveal="chars" data-reveal-delay="0.15"><em>sniženo do 50%</em></span>
+          </h1>
+          <p class="hero-lead" data-reveal data-reveal-delay="0.35">Prirodna njega kože iz Jadranskog mora, sada uz najveće popuste godine.</p>
+          <div class="hero-actions" data-reveal="stagger" data-reveal-delay="0.45">
+            <a class="btn btn--primary" href="shop.html" data-magnetic>Istraži ponudu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost" href="#prilike">Najbolje prilike</a>
+          </div>
+          <div class="hero-rotator" data-reveal data-reveal-delay="0.6" aria-label="Izdvojeno">
+            <span class="rotator-dot" aria-hidden="true"></span>
+            <span class="rotator-window">
+              <span class="rotator-item">Novo: Stress Less KIT</span>
+              <span class="rotator-item">Najprodavaniji: Eye Patches</span>
+              <span class="rotator-item">Limited edition: Lip Mask</span>
+              <span class="rotator-item">Regenerative Cream</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-deep" aria-hidden="true">
+        <span class="eyebrow eyebrow--light">Iz dubina Jadrana</span>
+        <p class="hero-deep-title">Morske alge, kolagen i sol: ljepota koju je more čuvalo.</p>
+        <ul class="deep-chips">
+          <li class="deep-chip">Morske alge</li><li class="deep-chip">Morski kolagen</li><li class="deep-chip">Kristali soli</li><li class="deep-chip">Mediteransko bilje</li>
+        </ul>
+      </div>
+
+      <div class="hero-hint" aria-hidden="true"><span>Zaroni</span><i></i></div>
+      <!-- Na kraju zarona dno kadra prelazi u jednu boju dubine, koja se nastavlja u sljedeću sekciju -->
+      <div class="hero-seam" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== Traka s izdvojenim proizvodima ===== -->
+    <section class="ticker" aria-label="Izdvojeni proizvodi">
+      <div class="ticker-band ticker-band--sea" data-marquee data-speed="70">
+        <div class="marquee-track">
+          <a href="product.html?id=stress-less-kit">Novo: <em>Stress Less KIT</em></a><span aria-hidden="true">✦</span>
+          <a href="product.html?id=eye-cream">Eye Cream</a><span aria-hidden="true">✦</span>
+          <a href="product.html?id=eye-patches">Najprodavaniji: <em>Eye Patches</em></a><span aria-hidden="true">✦</span>
+          <a href="product.html?id=regenerative-cream">Regenerative Cream</a><span aria-hidden="true">✦</span>
+          <a href="product.html?id=body-duo">Body DUO</a><span aria-hidden="true">✦</span>
+          <a href="product.html?id=lip-mask">Limited edition: <em>Lip Mask</em></a><span aria-hidden="true">✦</span>
+        </div>
+      </div>
+      <div class="ticker-band ticker-band--outline" data-marquee data-speed="50" data-direction="right" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Bez okrutnosti</span><span>✦</span><span>Proizvedeno u Hrvatskoj</span><span>✦</span><span>Dermatološki testirano</span><span>✦</span><span>Posvajamo dupine</span><span>✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Najbolje prilike: horizontalna galerija ===== -->
+    <section class="deals" id="prilike" data-depth="#F7F3EC" aria-labelledby="deals-title">
+      <div class="deals-pin">
+        <div class="container deals-head">
+          <div>
+            <span class="eyebrow" data-reveal>Akcijska ponuda</span>
+            <h2 id="deals-title" data-reveal="split">Najbolje prilike</h2>
+          </div>
+          <div class="deals-meta">
+            <div class="deals-progress" aria-hidden="true"><span data-deals-progress></span></div>
+            <a class="link-arrow" href="shop.html">Pogledaj sve proizvode <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="deals-viewport" data-deals-viewport>
+          <div class="deals-track" data-deals-track
+            data-product-grid="ids:seacrets-masna,seacrets-mjesovita-masna,seacrets-mjesovita-suha,seacrets-normalna,stress-less-kit,hydra-boost-kit,ultimate-glow-kit,anti-age-kit"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Bestselleri ===== -->
+    <section class="best section" data-depth="#F1EEE6" aria-labelledby="best-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-reveal>Najprodavaniji proizvodi</span>
+            <h2 id="best-title" data-reveal="split">L’ADRIA Bestselleri</h2>
+          </div>
+          <a class="link-arrow" href="shop.html">Istraži ponudu <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="best-grid" data-product-grid="ids:eye-patches,regenerative-sheet-masks,regenerative-cream,eye-cream"></div>
+      </div>
+    </section>
+
+    <!-- ===== L'ADRIA daruje ===== -->
+    <section class="gives section" data-depth="#E9F0F1" aria-labelledby="gives-title">
+      <div class="container gives-inner">
+        <div class="gives-copy">
+          <span class="eyebrow" data-reveal>Darivanja i nagradne igre</span>
+          <h2 id="gives-title" data-reveal="split">L’ADRIA daruje</h2>
+          <p data-reveal>Sudjelujte u našim darivanjima i nagradnim igrama. Pratite nas i osvojite omiljene proizvode.</p>
+          <a class="btn btn--primary" href="#" data-prototype="Darivanja" data-magnetic data-reveal>Istražite darivanja</a>
+        </div>
+        <div class="gives-media">
+          <figure class="gives-clip gives-clip--a" data-reveal="clip">
+            <div class="gives-water" aria-hidden="true"></div>
+            <div class="gives-pack" data-parallax="-0.15" data-pack="eye-patches"></div>
+            <figcaption><span class="play" aria-hidden="true"></span>Video · Jutarnji ritual</figcaption>
+          </figure>
+          <figure class="gives-clip gives-clip--b" data-reveal="clip" data-reveal-delay="0.15">
+            <div class="gives-water gives-water--deep" aria-hidden="true"></div>
+            <div class="gives-pack" data-parallax="0.12" data-pack="restorative-mist"></div>
+            <figcaption><span class="play" aria-hidden="true"></span>Video · Darivanje tjedna</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Pamelini favoriti: rutina ===== -->
+    <section class="routine section" data-depth="#DCEBEC" aria-labelledby="routine-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-reveal>Favoriti prijatelja brenda</span>
+            <h2 id="routine-title" data-reveal="split">Pamelini (@august_xvi) favoriti</h2>
+          </div>
+          <button class="btn btn--primary" type="button"
+            data-add-to-cart="hydrating-cleanser,instant-revitalizing-serum,eye-patches,eye-cream" data-magnetic>
+            Dodaj sve u košaricu · €103,60
+          </button>
+        </div>
+        <div class="routine-wrap">
+          <svg class="routine-line" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+            <path data-routine-path d="M0 60 C 150 10, 300 110, 450 60 S 750 10, 900 60 S 1100 110, 1200 60"/>
+          </svg>
+          <ol class="routine-steps" data-routine="hydrating-cleanser,instant-revitalizing-serum,eye-patches,eye-cream"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Vrijednosti (dublje) ===== -->
+    <section class="values section" data-depth="#1C4D59" data-header-theme="dark" aria-labelledby="values-title">
+      <div class="container">
+        <div class="values-head">
+          <span class="eyebrow eyebrow--light" data-reveal>Naše obećanje</span>
+          <h2 id="values-title" data-reveal="split">Nježna, promišljena njega, bez kompromisa.</h2>
+        </div>
+        <ul class="values-grid" data-reveal="stagger">
+          <li><svg viewBox="0 0 48 48" class="v-icon" aria-hidden="true"><path d="M17 40c-4-4-5-11-2-17s4-12 3-17c5 3 7 9 6 15 3-3 4-7 4-10 5 5 7 12 4 20-2 5-7 9-15 9z"/><path d="M24 40c-2-4-2-8 0-12"/></svg><span>Bez okrutnosti</span></li>
+          <li><svg viewBox="0 0 48 48" class="v-icon" aria-hidden="true"><path d="M24 6c6 9 12 15 12 23a12 12 0 0 1-24 0c0-8 6-14 12-23z"/><path d="M10 38 38 10"/></svg><span>Bez parafina i parabena</span></li>
+          <li><svg viewBox="0 0 48 48" class="v-icon" aria-hidden="true"><path d="M19 6h10M21 6v12L11 38a3 3 0 0 0 3 4h20a3 3 0 0 0 3-4L27 18V6"/><path d="M15 30h18"/></svg><span>Bez sulfata, etilnog alkohola i isušujućih sastojaka</span></li>
+          <li><svg viewBox="0 0 48 48" class="v-icon" aria-hidden="true"><path d="M24 43s-13-11-13-22a13 13 0 0 1 26 0c0 11-13 22-13 22z"/><path d="M18 21h12M24 15v12"/></svg><span>Proizvedeno u Hrvatskoj</span></li>
+          <li><svg viewBox="0 0 48 48" class="v-icon" aria-hidden="true"><path d="M6 30c6-10 18-16 30-12 3 1 6 3 6 6-3 0-5 1-7 3-6 6-17 7-23 3"/><path d="M22 18l2-8 5 9"/><path d="M4 40c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3"/></svg><span>Posvajamo dupine</span></li>
+          <li><svg viewBox="0 0 48 48" class="v-icon" aria-hidden="true"><path d="M24 5 9 11v11c0 10 6 17 15 21 9-4 15-11 15-21V11z"/><path d="m17 24 5 5 9-10"/></svg><span>Dermatološki testirano</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Blog (najdublje) ===== -->
+    <section class="journal section" data-depth="#142A3B" data-header-theme="dark" aria-labelledby="journal-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow eyebrow--light" data-reveal>Edukativni kutak</span>
+            <h2 id="journal-title" data-reveal="split">Uroni u svijet L’ADRIE</h2>
+          </div>
+          <a class="link-arrow" href="blog.html">Pregledaj više <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="journal-grid" data-journal></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-shell="footer"></div>
+</body>
+</html>

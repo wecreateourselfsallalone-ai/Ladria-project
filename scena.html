@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'ADRIA — hero scena</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0E1E2B; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; opacity: 0; transition: opacity 1.6s ease; }
+    canvas.ready { opacity: 1; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+<canvas id="scena" aria-label="Staklena bočica L'ADRIA kreme na mokrom kamenu uz more"></canvas>
+<script type="module">
+// Samostalni prikaz scene; ista scena je i na stranici O nama (js/three/shore-scene.js).
+import * as THREE from 'three';
+import { createShoreScene } from './js/three/shore-scene.js';
+
+const canvas = document.getElementById('scena');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const shore = await createShoreScene(canvas, { env: { quality: 'high', get reducedMotion() { return reduced.matches; } } });
+canvas.classList.add('ready');
+
+// za pregled u devtools
+Object.assign(window, { THREE, scene: shore.scene, camera: shore.camera, renderer: shore.renderer, composer: shore.composer });
+</script>
+</body>
+</html>

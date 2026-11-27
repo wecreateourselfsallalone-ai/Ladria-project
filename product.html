@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eye Patches — L’ADRIA</title>
+  <meta name="description" content="L'ADRIA — prirodna kozmetika inspirirana Jadranskim morem. Osobni redizajn, prototip.">
+  <meta name="theme-color" content="#0E1E2B">
+  <script>
+    /* Prije iscrtavanja: skrij elemente za animaciju i pokrij ekran ako dolazimo s prijelazom */
+    (function () {
+      var d = document.documentElement;
+      var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!rm) { d.classList.add("js-anim"); setTimeout(function () { d.classList.remove("js-anim"); }, 6000); }
+      try { if (!rm && sessionStorage.getItem("ladria-pt")) d.classList.add("pt-in"); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+        "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs",
+        "vanilla-tilt": "https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/lib/vanilla-tilt.es2015.js"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="product">
+  <div class="pt" data-pt aria-hidden="true">
+    <svg class="pt-wave pt-wave--top" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 45 C 240 0 480 90 720 45 S 1200 0 1440 45 S 1920 90 2160 45 S 2640 0 2880 45 V90 H0 Z"/></svg>
+    <span class="pt-logo">L’ADRIA</span>
+    <svg class="pt-wave pt-wave--bottom" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 45 C 240 0 480 90 720 45 S 1200 0 1440 45 S 1920 90 2160 45 S 2640 0 2880 45 V90 H0 Z"/></svg>
+  </div>
+  <div data-shell="header"></div>
+
+  <main id="main">
+    <!-- Sadržaj se generira iz js/data/products.js (js/pages/product.js) -->
+    <section class="pdp">
+      <div class="container">
+        <nav class="crumbs" aria-label="Putanja" data-crumbs></nav>
+        <div class="pdp-grid" data-pdp>
+          <div class="pdp-gallery">
+            <div class="pdp-stage" data-stage>
+              <div class="pdp-views" data-views data-fly-source></div>
+              <canvas class="pdp-3d" data-viewer aria-label="3D prikaz proizvoda, povuci za okretanje" hidden></canvas>
+              <p class="pdp-3d-hint" data-viewer-hint hidden>Povuci za okretanje</p>
+            </div>
+            <div class="pdp-thumbs" role="tablist" aria-label="Prikazi proizvoda" data-thumbs></div>
+          </div>
+          <div class="pdp-info" data-info></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container pdp-details section" data-details aria-label="Detalji proizvoda"></section>
+    <section class="reviews section" id="recenzije" data-reviews aria-label="Recenzije"></section>
+    <section class="container pair section" data-pair></section>
+    <section class="container more">
+      <div class="section-head">
+        <div><span class="eyebrow" data-reveal>Preporučeno</span><h2 data-reveal="split">Proizvodi s kojima ne možete pogriješiti</h2></div>
+        <a class="link-arrow" href="shop.html">Svi proizvodi <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="product-grid" data-more></div>
+    </section>
+
+    <div class="buybar" data-buybar aria-hidden="true" inert></div>
+  </main>
+
+  <div data-shell="footer"></div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edukativni kutak — L’ADRIA</title>
+  <meta name="description" content="L'ADRIA — prirodna kozmetika inspirirana Jadranskim morem. Osobni redizajn, prototip.">
+  <meta name="theme-color" content="#0E1E2B">
+  <script>
+    /* Prije iscrtavanja: skrij elemente za animaciju i pokrij ekran ako dolazimo s prijelazom */
+    (function () {
+      var d = document.documentElement;
+      var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!rm) { d.classList.add("js-anim"); setTimeout(function () { d.classList.remove("js-anim"); }, 6000); }
+      try { if (!rm && sessionStorage.getItem("ladria-pt")) d.classList.add("pt-in"); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+        "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs",
+        "vanilla-tilt": "https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/lib/vanilla-tilt.es2015.js"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="blog">
+  <div class="pt" data-pt aria-hidden="true">
+    <svg class="pt-wave pt-wave--top" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 45 C 240 0 480 90 720 45 S 1200 0 1440 45 S 1920 90 2160 45 S 2640 0 2880 45 V90 H0 Z"/></svg>
+    <span class="pt-logo">L’ADRIA</span>
+    <svg class="pt-wave pt-wave--bottom" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 45 C 240 0 480 90 720 45 S 1200 0 1440 45 S 1920 90 2160 45 S 2640 0 2880 45 V90 H0 Z"/></svg>
+  </div>
+  <div data-shell="header"></div>
+
+  <div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
+
+  <main id="main">
+    <!-- ===== Zaglavlje ===== -->
+    <section class="blog-hero">
+      <div class="container blog-hero-inner">
+        <div>
+          <nav class="crumbs" aria-label="Putanja"><a href="index.html">Početna</a><span>/</span><span>Blog</span></nav>
+          <h1 class="blog-title">
+            <span class="blog-line" data-reveal="chars">Edukativni</span>
+            <span class="blog-line" data-reveal="chars" data-reveal-delay="0.12"><em>kutak</em></span>
+          </h1>
+        </div>
+        <p class="blog-intro" data-reveal data-reveal-delay="0.3">Savjeti, trikovi i zanimljivosti koji vam pomažu odabrati pravu rutinu njege, od skin fastinga do bakuchiola.</p>
+      </div>
+    </section>
+
+    <!-- ===== Izdvojeni članak ===== -->
+    <section class="container blog-featured" data-blog-featured aria-label="Izdvojeni članak"></section>
+
+    <!-- ===== Teme + mreža članaka ===== -->
+    <section class="container blog" data-blog aria-labelledby="blog-list-title">
+      <div class="blog-bar">
+        <h2 id="blog-list-title" class="blog-list-title" data-blog-heading>Svi članci</h2>
+        <div class="topics" data-topics role="group" aria-label="Teme">
+          <span class="topics-ind" data-topics-ind aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="blog-grid" data-blog-grid></div>
+      <p class="blog-empty" data-blog-empty hidden>Nema članaka s ovom temom.</p>
+    </section>
+  </main>
+
+  <div data-shell="footer"></div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <title>L'ADRIA — render fotografija proizvoda</title>
+  <!-- Alat, nije dio stranice. Pokreće ga _alati/render-packshots.mjs (ili otvori ručno pa gledaj). -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600&family=Inter:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #E3EEEF; font: 14px Inter, sans-serif; }
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, 200px); gap: 8px; padding: 8px; }
+    #grid img { width: 200px; height: 240px; background: #E9F0F1; }
+  </style>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+<p id="status">Renderiram…</p>
+<div id="grid"></div>
+<script type="module">
+import * as THREE from "three";
+import { PRODUCTS } from "../js/data/products.js";
+import { createModel } from "../js/three/products3d.js";
+import { setupRenderer, studioEnvironment, keyLight, contactShadow } from "../js/three/look.js";
+
+// Kadar je isti kao SVG ilustracija: 400×480, dno proizvoda na y = 410.
+// Render je 3× veći pa se smanji (supersampling), izlaz je 2× (800×960) za oštre retina kartice.
+const OUT_W = 800, OUT_H = 960, SS = 1.5;
+const RW = OUT_W * SS, RH = OUT_H * SS;
+// Visina proizvoda u SVG pikselima (kao na postojećim ilustracijama)
+const HEIGHT = { jar: 190, patches: 225, dropper: 290, tube: 290, mist: 300, sachet: 300, box: 250, duo: 270 };
+const MAX_W = 270;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(RW, RH);
+renderer.setClearColor(0x000000, 0);
+setupRenderer(renderer);
+renderer.shadowMap.autoUpdate = true;
+
+const scene = new THREE.Scene();
+scene.environment = studioEnvironment(renderer);
+scene.environmentIntensity = 0.95;
+const key = keyLight({ intensity: 1.5, dir: [-0.5, 0.9, 0.55], extent: 3, mapSize: 2048 });
+scene.add(key, key.target);
+
+// 1 svjetska jedinica = 100 SVG piksela na ravnini z = 0
+const camera = new THREE.PerspectiveCamera(20, 400 / 480, 0.1, 100);
+const dist = 2.4 / Math.tan(THREE.MathUtils.degToRad(10));
+const elev = THREE.MathUtils.degToRad(9);
+camera.position.set(0, Math.sin(elev) * dist, Math.cos(elev) * dist);
+camera.lookAt(0, 0, 0);
+scene.add(camera);
+camera.updateMatrixWorld(); // inače je prva projekcija (prije prvog rendera) kriva
+
+const out = document.createElement("canvas");
+out.width = OUT_W;
+out.height = OUT_H;
+const octx = out.getContext("2d");
+octx.imageSmoothingQuality = "high";
+
+const images = {};
+window.__packshots = { done: false, images, ids: [] };
+
+const toPx = new THREE.Vector3();
+for (const p of PRODUCTS) {
+  if (!p.pack) continue;
+  const model = await createModel(p);
+  const holder = new THREE.Group();
+  holder.add(model);
+  // Kutije i vrećice blago u tri četvrtine (vidi se bok); okrugle ravno, da natpis bude u sredini
+  holder.rotation.y = ["box", "sachet"].includes(p.pack.shape) ? -0.32 : 0;
+  scene.add(holder);
+
+  // Veličina: visina iz tablice, ali ne šire od MAX_W
+  let box = new THREE.Box3().setFromObject(holder);
+  const size = box.getSize(new THREE.Vector3());
+  const targetH = (HEIGHT[p.pack.shape] ?? 260) * (p.pack.small ? 0.84 : 1) / 100;
+  const k = Math.min(targetH / size.y, (MAX_W / 100) / Math.max(size.x, size.z));
+  holder.scale.setScalar(k);
+  box = new THREE.Box3().setFromObject(holder);
+  const c = box.getCenter(new THREE.Vector3());
+  holder.position.x -= c.x;
+  holder.position.z -= c.z;
+  holder.position.y -= box.min.y; // dno na y = 0
+
+  // Pod i sjena na dnu
+  const fb = new THREE.Box3().setFromObject(holder).getSize(new THREE.Vector3());
+  const shadow = contactShadow({ width: fb.x, depth: fb.z, opacity: 0.2 });
+  scene.add(shadow);
+
+  // Pomakni sve da dno (sredina) padne točno na y = 410 px
+  const rig = new THREE.Group();
+  scene.remove(holder, shadow);
+  rig.add(holder, shadow);
+  scene.add(rig);
+  for (let i = 0; i < 3; i++) {
+    rig.updateMatrixWorld(true);
+    toPx.set(0, 0, 0).applyMatrix4(rig.matrixWorld).project(camera);
+    const py = (1 - (toPx.y * 0.5 + 0.5)) * 480;
+    rig.position.y -= (410 - py) / 100;
+  }
+  key.target.position.set(0, rig.position.y, 0);
+
+  renderer.render(scene, camera);
+  octx.clearRect(0, 0, OUT_W, OUT_H);
+  octx.drawImage(renderer.domElement, 0, 0, OUT_W, OUT_H);
+  images[p.id] = out.toDataURL("image/webp", 0.86);
+  window.__packshots.ids.push(p.id);
+
+  const img = new Image();
+  img.src = images[p.id];
+  img.title = p.id;
+  document.getElementById("grid").append(img);
+
+  scene.remove(rig);
+  rig.traverse((o) => {
+    o.geometry?.dispose();
+    [].concat(o.material ?? []).forEach((m) => { m.map?.dispose(); m.roughnessMap?.dispose(); m.dispose(); });
+  });
+}
+document.getElementById("status").textContent = `Gotovo: ${window.__packshots.ids.length} proizvoda`;
+window.__packshots.done = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — L’ADRIA</title>
+  <meta name="description" content="L'ADRIA — prirodna kozmetika inspirirana Jadranskim morem. Osobni redizajn, prototip.">
+  <meta name="theme-color" content="#0E1E2B">
+  <script>
+    /* Prije iscrtavanja: skrij elemente za animaciju i pokrij ekran ako dolazimo s prijelazom */
+    (function () {
+      var d = document.documentElement;
+      var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!rm) { d.classList.add("js-anim"); setTimeout(function () { d.classList.remove("js-anim"); }, 6000); }
+      try { if (!rm && sessionStorage.getItem("ladria-pt")) d.classList.add("pt-in"); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+        "gsap/": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs",
+        "vanilla-tilt": "https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/lib/vanilla-tilt.es2015.js"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="shop">
+  <div class="pt" data-pt aria-hidden="true">
+    <svg class="pt-wave pt-wave--top" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 45 C 240 0 480 90 720 45 S 1200 0 1440 45 S 1920 90 2160 45 S 2640 0 2880 45 V90 H0 Z"/></svg>
+    <span class="pt-logo">L’ADRIA</span>
+    <svg class="pt-wave pt-wave--bottom" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 45 C 240 0 480 90 720 45 S 1200 0 1440 45 S 1920 90 2160 45 S 2640 0 2880 45 V90 H0 Z"/></svg>
+  </div>
+  <div data-shell="header"></div>
+
+  <main id="main">
+    <!-- ===== Zaglavlje ===== -->
+    <section class="shop-hero">
+      <div class="container shop-hero-inner">
+        <div>
+          <nav class="crumbs" aria-label="Putanja"><a href="index.html">Početna</a><span>/</span><span>Shop</span></nav>
+          <h1 class="shop-title" data-reveal="chars" data-shop-title>Shop</h1>
+        </div>
+        <p class="shop-intro" data-reveal data-reveal-delay="0.2">Prirodna njega iz Jadranskog mora: morske alge, kolagen i mediteransko bilje u formulama za svaki tip kože.</p>
+      </div>
+    </section>
+
+    <!-- ===== Black Friday traka s odbrojavanjem ===== -->
+    <section class="container">
+      <div class="promo" data-reveal="clip">
+        <div class="promo-shine" aria-hidden="true"></div>
+        <div class="promo-copy">
+          <span class="eyebrow eyebrow--light">Black Friday</span>
+          <h2 class="promo-title">100% shopa sniženo do 50%</h2>
+          <p>Prvih 100 kupaca dnevno dobiva bonuse na narudžbe iznad €40, €90 i €150.</p>
+        </div>
+        <div class="promo-count" data-countdown="2026-11-30T23:59:59" aria-label="Do kraja ponude">
+          <div><strong data-cd="d">00</strong><span>dana</span></div>
+          <div><strong data-cd="h">00</strong><span>sati</span></div>
+          <div><strong data-cd="m">00</strong><span>min</span></div>
+          <div><strong data-cd="s">00</strong><span>sek</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Filtri + mreža ===== -->
+    <section class="container shop" data-shop>
+      <aside class="filters" data-filters aria-label="Filtri">
+        <div class="filters-head">
+          <p class="filters-title">Filtri</p>
+          <button class="icon-btn filters-close" type="button" data-filters-close aria-label="Zatvori filtre">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="filters-body" data-filter-groups data-lenis-prevent></div>
+        <div class="filters-foot">
+          <button class="btn btn--ghost" type="button" data-filters-clear>Očisti</button>
+          <button class="btn btn--primary" type="button" data-filters-close data-filters-apply>Prikaži</button>
+        </div>
+      </aside>
+      <div class="filters-backdrop" data-filters-close hidden></div>
+
+      <div class="shop-main">
+        <div class="shop-bar">
+          <button class="btn btn--ghost filters-open" type="button" data-filters-open>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+            Filtri <span class="filters-badge" data-filters-badge hidden></span>
+          </button>
+          <p class="shop-count" aria-live="polite"><strong data-count>0</strong> proizvoda</p>
+          <label class="sort">
+            <span>Sortiraj po</span>
+            <select data-sort>
+              <option value="featured">Istaknuto</option>
+              <option value="best">Najprodavanije</option>
+              <option value="new">Najnovije</option>
+              <option value="az">Abecedno, A–Z</option>
+              <option value="za">Abecedno, Z–A</option>
+              <option value="price-asc">Cijena, niska prema visokoj</option>
+              <option value="price-desc">Cijena, visoka prema niskoj</option>
+            </select>
+          </label>
+        </div>
+        <div class="active-filters" data-active-filters></div>
+        <div class="product-grid shop-grid" data-shop-grid></div>
+        <div class="shop-empty" data-shop-empty hidden>
+          <p class="shop-empty-title">Ništa ne odgovara odabranim filtrima.</p>
+          <button class="btn btn--primary" type="button" data-filters-clear>Očisti filtre</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Kutak za darivanje ===== -->
+    <section class="container section gift">
+      <div class="gift-card" data-reveal="clip">
+        <div class="gift-copy">
+          <span class="eyebrow">Pokloni</span>
+          <h2 data-reveal="split">L’ADRIA kutak za darivanje</h2>
+          <p>Setovi u poklon kutiji, spremni za darivanje: od malih rituala do cijele rutine iz Jadrana.</p>
+          <a class="btn btn--primary" href="shop.html?set=KIT" data-magnetic>Istražite darivanja</a>
+        </div>
+        <div class="gift-packs" aria-hidden="true">
+          <div class="gift-pack" data-gift="stress-less-kit" data-float="-0.18"></div>
+          <div class="gift-pack" data-gift="ultimate-glow-kit" data-float="0.12"></div>
+          <div class="gift-pack" data-gift="anti-age-kit" data-float="-0.06"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Nedavno pogledani ===== -->
+    <section class="container recent" data-recent-section>
+      <div class="section-head">
+        <div><span class="eyebrow">Za vas</span><h2 data-recent-title>Nedavno pogledani</h2></div>
+      </div>
+      <div class="product-grid" data-recent></div>
+    </section>
+  </main>
+
+  <div data-shell="footer"></div>
+</body>
+</html>
