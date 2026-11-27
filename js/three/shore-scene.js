@@ -17,6 +17,7 @@ import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { watchVisibility } from '../lib/lazy.js';
 import { compileScene, compilePasses, breathe } from './look.js';
+import { createOilBottle } from './oil-bottle.js';
 
 export async function createShoreScene(canvas, { env, state = { scroll: 0.5 } } = {}) {
   const low = env?.quality === 'low';
@@ -465,122 +466,14 @@ export async function createShoreScene(canvas, { env, state = { scroll: 0.5 } } 
   stone.updateMatrixWorld();
   const baseY = ray.intersectObject(stone)[0]?.point.y ?? 0.28;
 
-  /* ---------- Bočica ---------- */
-  const bottle = new THREE.Group();
+  /* ---------- Bočica: L'ADRIA Rejuvenating Oil (js/three/oil-bottle.js) ---------- */
+  // Ima vlastito "studijsko" okruženje (nebo scene + softbox); pretvara se u PMREM u "Pripremi".
+  const oilBottle = createOilBottle({ low, maxAniso, skyMaterial: skyMat });
+  const bottle = oilBottle.group;
   bottle.position.set(0, baseY - 0.002, 0);
-  bottle.rotation.y = 0.3;
+  // natpis prema kameri kao na fotografiji (kamera je na azimutu ≈ 0,1–0,3 i gleda bočicu malo zdesna)
+  bottle.rotation.y = 0.25;
   scene.add(bottle);
-
-  const lathe = (path, seg = 128) => new THREE.LatheGeometry(path.getPoints(16), seg);
-
-  // L'ADRIA Rejuvenating Oil, prema slikama u "Ladria pictures/Bocica O nama" (sprijeda, bok, odozgo).
-  // Mjere u promjerima tijela d: tijelo visoko ≈ 2,95 d, zaobljeno rame; kromirani prsten 0,6 d širok
-  // i 0,46 d visok, s tamnim procjepom na vrhu; bijela kapaljka 0,3 d široka i 0,56 d visoka, okruglog
-  // vrha; donjih ≈ 12 % tijela je mutno prozirno staklo bez ulja. Ukupna visina ≈ 0,87.
-  const R = 0.11, BODY = 0.65, D = 2 * R;
-  const glassPath = new THREE.Path();
-  glassPath.moveTo(0, 0); glassPath.lineTo(R - 0.02, 0);
-  glassPath.quadraticCurveTo(R, 0, R, 0.02);
-  glassPath.lineTo(R, BODY - 0.032);
-  glassPath.quadraticCurveTo(R, BODY, R - 0.034, BODY);
-  glassPath.lineTo(0.045, BODY); glassPath.lineTo(0.045, BODY + 0.02); glassPath.lineTo(0, BODY + 0.02);
-
-  const fineH = fbmField(256, 16, 4, 5);
-  const glassRough = canvasTex(256, (x, y, i) => [0, (0.3 + 0.1 * fineH[i]) * 255, 0], false, 2);
-  const glass = new THREE.Mesh(lathe(glassPath), new THREE.MeshPhysicalMaterial({
-    color: '#e8f0f1', metalness: 0, roughness: 1, roughnessMap: glassRough, // mutno, satinirano staklo
-    transmission: 1, thickness: 0.2, ior: 1.5,
-    attenuationColor: new THREE.Color('#9fc9d2'), attenuationDistance: 1.0,
-    specularIntensity: 0.5, envMapIntensity: 0.8,
-  }));
-  glass.castShadow = true;
-  bottle.add(glass);
-
-  // ulje: tirkizno-plavo, od mutnog dna (≈ 12 % visine) do ramena, čiji oblik prati
-  const OIL0 = BODY * 0.12;
-  const oilPath = new THREE.Path();
-  oilPath.moveTo(0, OIL0); oilPath.lineTo(R - 0.03, OIL0);
-  oilPath.quadraticCurveTo(R - 0.01, OIL0, R - 0.01, OIL0 + 0.02);
-  oilPath.lineTo(R - 0.01, BODY - 0.034);
-  oilPath.quadraticCurveTo(R - 0.01, BODY - 0.01, R - 0.042, BODY - 0.01);
-  oilPath.lineTo(0, BODY - 0.01);
-  const oil = new THREE.Mesh(lathe(oilPath, 96), new THREE.MeshStandardMaterial({ color: '#1c7a8b', roughness: 0.5, metalness: 0 }));
-  bottle.add(oil);
-
-  // kromirani prsten: ravan valjak 0,6 d × 0,46 d s malo užim rubom na vrhu
-  // nebo je svijetlo i jednolično, pa je svijetli krom izgledao kao bijela plastika: tamniji metal
-  const chrome = new THREE.MeshStandardMaterial({ color: '#8f989e', metalness: 1, roughness: 0.14, envMapIntensity: 1.2 });
-  const CR = 0.3 * D, CTOP = BODY + 0.46 * D;
-  const ringPath = new THREE.Path();
-  ringPath.moveTo(0, BODY - 0.004); ringPath.lineTo(CR - 0.004, BODY - 0.004);
-  ringPath.quadraticCurveTo(CR, BODY - 0.004, CR, BODY + 0.002);
-  ringPath.lineTo(CR, CTOP - 0.012); ringPath.lineTo(CR - 0.004, CTOP - 0.01);
-  ringPath.lineTo(CR - 0.004, CTOP - 0.003);
-  ringPath.quadraticCurveTo(CR - 0.004, CTOP, CR - 0.008, CTOP); ringPath.lineTo(0, CTOP);
-  const ring = new THREE.Mesh(lathe(ringPath), chrome);
-  ring.castShadow = true;
-  bottle.add(ring);
-  // tamni procjep na vrhu prstena, oko kapaljke (vidi se na slici odozgo)
-  const gap = new THREE.Mesh(new THREE.RingGeometry(0.15 * D + 0.002, CR - 0.009, 64),
-    new THREE.MeshStandardMaterial({ color: '#1b2126', roughness: 0.6, metalness: 0.2 }));
-  gap.rotation.x = -Math.PI / 2;
-  gap.position.y = CTOP + 0.0005;
-  bottle.add(gap);
-
-  // bijela mat gumena kapaljka: 0,3 d široka, 0,56 d visoka, okruglog vrha
-  const BR = 0.15 * D, BTOP = CTOP + 0.56 * D;
-  const bulbPath = new THREE.Path();
-  bulbPath.moveTo(0, CTOP - 0.002); bulbPath.lineTo(BR, CTOP - 0.002);
-  bulbPath.lineTo(BR, BTOP - BR);
-  bulbPath.quadraticCurveTo(BR, BTOP, 0, BTOP);
-  const capBump = canvasTex(256, (x, y, i) => { const v = fineH[i] * 255; return [v, v, v]; }, false, 3);
-  const bulb = new THREE.Mesh(lathe(bulbPath), new THREE.MeshStandardMaterial({
-    color: '#eef0ef', roughness: 0.85, metalness: 0, bumpMap: capBump, bumpScale: 0.4,
-  }));
-  bulb.castShadow = bulb.receiveShadow = true;
-  bottle.add(bulb);
-
-  // tisak na staklu: bijeli, okomit (čita se odozdo prema gore), mjere sa slike sprijeda:
-  // "L’ADRIA" ≈ 68 % visine tijela, slova ≈ 0,39 d visoka, malo lijevo od osi; "REJUVENATING OIL"
-  // ≈ 47 % visine, slova ≈ 0,1 d, desno uz njega
-  const LABEL_ARC = 2.0, LABEL_H = 0.58;
-  function labelTexture() {
-    const W = 512, H = Math.round((W * LABEL_H) / (R * LABEL_ARC));
-    const k = W / (R * LABEL_ARC); // piksela po jedinici svijeta
-    const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const x = c.getContext('2d');
-    x.fillStyle = x.strokeStyle = '#f5f7f7';
-    x.translate(W / 2, H / 2);
-    x.rotate(-Math.PI / 2); // x os ide prema vrhu bočice, y prema desno
-    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    const spaced = (px) => { if ('letterSpacing' in x) x.letterSpacing = `${Math.max(0, px)}px`; };
-    // zadana visina slova, a dužina natpisa dobije se razmakom između slova (široki natpis kao na bočici)
-    function line(text, font, capH, length, base, shift = 0) {
-      const size = (capH * k) / 0.66;
-      x.font = `${font.replace('{s}', size.toFixed(1))}`;
-      spaced(0);
-      const w0 = x.measureText(text).width;
-      const s = (length * k - w0) / text.length;
-      spaced(s);
-      return [() => x.fillText(text, shift * k + Math.max(0, s) / 2, base * k), () => x.strokeText(text, shift * k + Math.max(0, s) / 2, base * k)];
-    }
-    // natpis je u kadru malen: deblji rez i tanak obrub, da tanki potezi Cormoranta ne nestanu
-    const [fillBrand, strokeBrand] = line('L’ADRIA', '600 {s}px "Cormorant", "Cormorant Garamond", Georgia, serif', 0.39 * D, 0.68 * BODY, 0.14 * D);
-    x.lineWidth = 3; x.lineJoin = 'round';
-    fillBrand(); strokeBrand();
-    const [fillSub] = line('REJUVENATING OIL', '600 {s}px Inter, "Helvetica Neue", Arial, sans-serif', 0.1 * D, 0.47 * BODY, 0.29 * D, 0.012);
-    fillSub();
-    const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
-    return t;
-  }
-  const label = new THREE.Mesh(
-    new THREE.CylinderGeometry(R + 0.0015, R + 0.0015, LABEL_H, 96, 1, true, -LABEL_ARC / 2, LABEL_ARC),
-    new THREE.MeshStandardMaterial({ map: labelTexture(), transparent: true, roughness: 0.6, metalness: 0, depthWrite: false })
-  );
-  label.position.y = BODY / 2 + 0.005;
-  label.rotation.y = -0.3; // okrenut prema kameri
-  bottle.add(label);
 
   /* ---------- Kamera ---------- */
   // Bliže nego prije (natpis je čitljiv), a pogled cilja malo lijevo od bočice: ona stoji desno od
@@ -665,6 +558,9 @@ export async function createShoreScene(canvas, { env, state = { scroll: 0.5 } } 
   await compileScene(renderer, envScene, camera, composer.renderTarget1);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+  // bočica ima vlastito okruženje (nebo scene + studijske plohe), da izgleda kao na fotografiji
+  const bottleEnv = pmrem.fromScene(oilBottle.envScene, 0.02).texture;
+  oilBottle.setEnvironment(bottleEnv);
   pmrem.dispose();
   await breathe();
   await Promise.all([compileScene(renderer, scene, camera, composer.renderTarget1), compilePasses(renderer, composer)]);
@@ -690,6 +586,8 @@ export async function createShoreScene(canvas, { env, state = { scroll: 0.5 } } 
         });
       });
       scene.environment?.dispose();
+      bottleEnv.dispose();
+      oilBottle.dispose();
       seaShore.value?.dispose();
       composer.dispose();
       renderer.dispose();

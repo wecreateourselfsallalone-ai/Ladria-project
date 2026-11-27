@@ -22,7 +22,7 @@ js/data/            products.js (svi proizvodi), site.js (navigacija, footer), b
 js/ui/              packshot.js (prava fotografija proizvoda ili rezervna SVG ambalaža), card.js, icons.js, cover.js (naslovnice članaka)
 js/pages/<page>.js  logika pojedine stranice (body[data-page])
 js/sections/*.js    teške sekcije, lazy (data-section="ime"): hero-sea, about-ingredients
-js/three/           Three.js scene: more (hero), proizvodi, preglednik, sastojci i obala (O nama); look.js = zajednički izgled, podvodni dodatak i učitavanje bez zastoja
+js/three/           Three.js scene: more (hero), proizvodi, preglednik, sastojci i obala (O nama); look.js = zajednički izgled, podvodni dodatak i učitavanje bez zastoja; oil-bottle.js = Rejuvenating Oil na obali (mjere i boje sa slika u Ladria pictures/Bocica O nama)
 img/proizvodi/      prave fotografije proizvoda, <id>-<n>.webp (prva je glavna, na prozirnoj pozadini)
 img/blog/, img/daruje/  naslovnice članaka i fotografije sekcije "L'ADRIA daruje"
 Ladria pictures/    izvorne fotografije koje stranica koristi (nekorištene obrisane 27. 11. 2026., ostaju u gitu) i Bocica za uron
