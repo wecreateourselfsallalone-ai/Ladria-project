@@ -2,10 +2,9 @@
 // kupnja s količinom, harmonika s detaljima, recenzije s prebrojavanjem,
 // idealna kombinacija, preporuke i ljepljiva traka za kupnju na dnu.
 
-import { PRODUCTS, SKIN, TYPES, CONCERNS, byId, formatPrice } from "../data/products.js";
+import { PRODUCTS, SKIN, TYPES, CONCERNS, byId, formatPrice, photos, popularity } from "../data/products.js";
 import { productCard, productUrl } from "../ui/card.js";
-import { packshot } from "../ui/packshot.js";
-import { detailShot, textureShot, ingredientsShot } from "../ui/gallery-art.js";
+import { packshot, photoView } from "../ui/packshot.js";
 import { icon } from "../ui/icons.js";
 import { pushRecent } from "../core/recent.js";
 import { initTilt } from "../core/interactions.js";
@@ -17,7 +16,7 @@ const suffixIds = (svg, s) =>
   svg.replace(/id="([^"]+)"/g, `id="$1${s}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${s})`);
 
 /* ---------- Podaci koji ovise o vrsti proizvoda ---------- */
-const SIZES = { patches: "70 kom", mask: "5 kom", cream: "50 ml", eye: "15 ml", serum: "30 ml", oil: "30 ml", mist: "100 ml", cleanser: "150 ml" };
+const SIZES = { patches: "70 kom", mask: "5 kom", cream: "50 ml", eye: "15 ml", serum: "30 ml", oil: "30 ml", mist: "100 ml", cleanser: "150 ml", spf: "50 ml" };
 const USAGE = {
   patches: "Jastučiće nanesite ispod očiju i ostavite djelovati 20 minuta. Izbjegavajte kontakt s očima.",
   mask: "Masku nanesite na očišćeno lice, ostavite 15–20 minuta, a ostatak seruma umasirajte.",
@@ -27,14 +26,22 @@ const USAGE = {
   oil: "2–3 kapi zagrijte među dlanovima i utisnite u kožu, navečer ili kao zadnji korak rutine.",
   mist: "Raspršite s udaljenosti 20 cm na lice, tijekom dana ili prije kreme.",
   cleanser: "Umasirajte na vlažno lice i isperite mlakom vodom, ujutro i navečer.",
-  set: "Proizvode koristite redom kako su složeni u setu: čišćenje, njega, zaštita.",
+  balm: "Umasirajte na lice kružnim pokretima, dodajte malo vode i temeljito isperite mlakom vodom.",
+  spf: "Nanesite kao zadnji korak jutarnje rutine, 15 minuta prije izlaganja suncu, i obnavljajte tijekom dana.",
+  lip: "Nanesite na usne po potrebi, tijekom dana ili navečer prije spavanja.",
+  body: "Nanesite na vlažnu kožu tijela pod tušem, umasirajte i isperite.",
+  accessory: "Upute za uporabu nalaze se u pakiranju.",
+  set:"Proizvode koristite redom kako su složeni u setu: čišćenje, njega, zaštita.",
 };
 const PAIRS = {
   "eye-patches": "eye-cream", "eye-cream": "eye-patches",
   "regenerative-cream": "instant-revitalizing-serum", "instant-revitalizing-serum": "regenerative-cream",
   "hydrating-cleanser": "restorative-mist", "restorative-mist": "hydrating-cleanser",
-  "regenerative-sheet-masks": "regenerative-cream", "lip-mask": "lip-care-duo", "lip-care-duo": "lip-mask",
-  "nourishing-face-oil": "regenerative-cream",
+  "regenerative-sheet-masks": "regenerative-cream", "lip-mask": "lip-oil", "lip-oil": "lip-mask", "lip-care-duo": "lip-mask",
+  "rejuvenating-oil": "regenerative-cream", "clarifying-serum": "harmonizing-cream", "harmonizing-cream": "clarifying-serum",
+  "purifying-cleanser": "clarifying-serum", "nourishing-cleanser": "regenerative-cream", "cleansing-balm": "hydrating-cleanser",
+  "face-polish": "cleansing-balm", "sun-fluid-spf-50": "restorative-mist", "vitamin-c-ritual": "sun-fluid-spf-50",
+  "brightening-perfecting-serum": "regenerative-cream", "kozmeticka-torbica": "restorative-mist",
 };
 const kindOf = (p) => (p.pack.shape === "patches" ? "patches" : p.type ?? "set");
 
@@ -62,11 +69,10 @@ export function init(ctx) {
   /* ---------- Galerija ---------- */
   const pdp = document.querySelector("[data-pdp]");
   pdp.dataset.product = p.id; // izvor za animaciju leta u košaricu
+  // Prvi kadar je glavna fotografija (kao na kartici), zatim ostale prave fotografije proizvoda
   const views = [
     { label: "Proizvod", html: packshot(p) },
-    { label: "Detalj", html: detailShot(p) },
-    { label: "Tekstura", html: textureShot(p) },
-    { label: "Sastojci", html: ingredientsShot(p) },
+    ...photos(p).slice(1).map((f, i) => ({ label: `Fotografija ${i + 2}`, html: photoView(p, f, `${p.name}, fotografija ${i + 2}`) })),
   ];
   const viewsEl = document.querySelector("[data-views]");
   viewsEl.innerHTML = views.map((v, i) => `<div class="pdp-view${i === 0 ? " is-active" : ""}" role="tabpanel" aria-label="${v.label}">${v.html}</div>`).join("");
@@ -172,15 +178,16 @@ export function init(ctx) {
   /* ---------- Info i kupnja ---------- */
   const benefits = p.benefits ?? p.concerns.map((c) => CONCERNS[c]);
   const skinLabel = p.skin.length === 4 ? "Svi tipovi kože" : p.skin.map((s) => `${SKIN[s]} koža`).join(", ");
-  const size = SIZES[kind] ?? "Set";
+  const size = SIZES[kind] ?? (p.set ? "Set" : "Jedna veličina");
+  const rated = typeof p.rating === "number"; // novi proizvodi još nemaju ocjenu ni recenzije
   const badges = [p.badge, p.tag].filter(Boolean);
   document.querySelector("[data-info]").innerHTML = `
     ${badges.length ? `<div class="pdp-badges">${badges.map((b) => `<span class="badge${b === "Novo" ? " badge--new" : ""}">${b}</span>`).join("")}</div>` : ""}
     <h1 class="pdp-title" data-reveal="split">${p.name}</h1>
-    <a class="pdp-rating" href="#recenzije">
+    ${rated ? `<a class="pdp-rating" href="#recenzije">
       <span class="stars" aria-hidden="true">${icon.star.repeat(5)}</span>
       <span>${p.rating.toFixed(1)} · ${p.reviews} recenzija</span>
-    </a>
+    </a>` : ""}
     <p class="pdp-price" data-reveal>
       <strong>${formatPrice(p.price)}</strong>
       ${p.loyaltyPrice ? `<span class="pdp-loyalty">Loyalty cijena ${formatPrice(p.loyaltyPrice)}</span>` : ""}
@@ -264,7 +271,11 @@ export function init(ctx) {
     }
   });
 
-  /* ---------- Recenzije ---------- */
+  /* ---------- Recenzije (samo za proizvode koji imaju ocjenu) ---------- */
+  const reviewsEl = document.querySelector("[data-reviews]");
+  if (!rated) reviewsEl.remove();
+  else renderReviews();
+  function renderReviews() {
   const dist = distribution(p.rating);
   const sample = [
     ["Ana K.", 5, "Odlični! :)", "Koristim ih ujutro prije posla i razlika se odmah vidi."],
@@ -272,7 +283,7 @@ export function init(ctx) {
     ["Ivana M.", 5, "Kupujem ponovo", "Lagana tekstura i diskretan miris. Preporuka!"],
     ["Petra L.", 4, "Vrlo zadovoljna", "Odlično za umornu kožu, samo bih voljela veće pakiranje."],
   ];
-  document.querySelector("[data-reviews]").innerHTML = `
+  reviewsEl.innerHTML = `
     <div class="container reviews-inner">
       <div class="reviews-score">
         <span class="eyebrow">Recenzije</span>
@@ -306,6 +317,7 @@ export function init(ctx) {
       scrollTrigger: { trigger: ".bars", start: "top 85%", once: true },
     });
   }
+  }
 
   /* ---------- Idealna kombinacija ---------- */
   const pair = byId(PAIRS[p.id]) ?? PRODUCTS.find((x) => x.id !== p.id && x.concerns.some((c) => p.concerns.includes(c)) && x.set !== p.set);
@@ -336,7 +348,7 @@ export function init(ctx) {
   }
 
   /* ---------- Preporuke ---------- */
-  const more = [...PRODUCTS].filter((x) => x.id !== p.id && x.id !== pair?.id).sort((a, b) => b.reviews - a.reviews).slice(0, 4);
+  const more = [...PRODUCTS].filter((x) => x.id !== p.id && x.id !== pair?.id).sort((a, b) => popularity(b) - popularity(a)).slice(0, 4);
   const moreEl = document.querySelector("[data-more]");
   moreEl.innerHTML = more.map((x) => productCard(x)).join("");
   initTilt(ctx, moreEl);

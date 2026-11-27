@@ -3,7 +3,7 @@
 // ladica s filtrima na mobitelu, odbrojavanje do kraja ponude, darivanje, nedavno pogledani.
 
 import { Flip } from "gsap/Flip.js";
-import { PRODUCTS, SKIN, TYPES, SETS, CONCERNS, byId, query } from "../data/products.js";
+import { PRODUCTS, SKIN, TYPES, SETS, CONCERNS, byId, query, popularity } from "../data/products.js";
 import { productCard } from "../ui/card.js";
 import { packshot } from "../ui/packshot.js";
 import { getRecent } from "../core/recent.js";
@@ -21,7 +21,7 @@ const GROUPS = [
 
 const SORTS = {
   featured: null,
-  best: (a, b) => b.reviews - a.reviews,
+  best: (a, b) => popularity(b) - popularity(a),
   new: (a, b) => (b.badge === "Novo") - (a.badge === "Novo"),
   az: (a, b) => a.name.localeCompare(b.name, "hr"),
   za: (a, b) => b.name.localeCompare(a.name, "hr"),

@@ -1,0 +1,854 @@
+{
+ "_opis": "Odakle je koja slika na stranici (27. 11. 2026.). Oznake su iz kontaktnih listova mape 'Ladria pictures' (B = Blog, BL = Body line, G = Giveaways, M = Mediji, P = Pocetna, PR = Proizvodi, S = Shop). m = bijela pozadina postaje prozirna, f = fotografija preko cijelog okvira. Izvorne fotografije: Desktop\\SLIKE LADRIA i git commit 4e65cbf.",
+ "proizvodi": {
+  "seacrets-masna": [
+   [
+    "P89",
+    "m"
+   ],
+   [
+    "PR5",
+    "m"
+   ],
+   [
+    "P69",
+    "m"
+   ]
+  ],
+  "seacrets-mjesovita-masna": [
+   [
+    "P54",
+    "m"
+   ],
+   [
+    "PR6",
+    "m"
+   ],
+   [
+    "P70",
+    "m"
+   ]
+  ],
+  "seacrets-mjesovita-suha": [
+   [
+    "P56",
+    "m"
+   ],
+   [
+    "P55",
+    "m"
+   ]
+  ],
+  "seacrets-normalna": [
+   [
+    "P58",
+    "m"
+   ],
+   [
+    "PR8",
+    "m"
+   ],
+   [
+    "P57",
+    "m"
+   ]
+  ],
+  "seacrets-suha": [
+   [
+    "P52",
+    "m"
+   ],
+   [
+    "PR7",
+    "m"
+   ],
+   [
+    "P53",
+    "m"
+   ]
+  ],
+  "travel-essentials-masna": [
+   [
+    "S26",
+    "m"
+   ],
+   [
+    "S24",
+    "m"
+   ]
+  ],
+  "travel-essentials-mjesovita-masna": [
+   [
+    "S27",
+    "m"
+   ],
+   [
+    "S25",
+    "m"
+   ]
+  ],
+  "travel-essentials-mjesovita-suha": [
+   [
+    "S28",
+    "m"
+   ],
+   [
+    "S31",
+    "m"
+   ]
+  ],
+  "travel-essentials-normalna": [
+   [
+    "S29",
+    "m"
+   ],
+   [
+    "S32",
+    "m"
+   ]
+  ],
+  "travel-essentials-suha": [
+   [
+    "S30",
+    "m"
+   ],
+   [
+    "S33",
+    "m"
+   ]
+  ],
+  "stress-less-kit": [
+   [
+    "P80",
+    "m"
+   ],
+   [
+    "P2",
+    "m"
+   ],
+   [
+    "P81",
+    "m"
+   ]
+  ],
+  "hydra-boost-kit": [
+   [
+    "P31",
+    "m"
+   ],
+   [
+    "P32",
+    "m"
+   ]
+  ],
+  "ultimate-glow-kit": [
+   [
+    "P84",
+    "m"
+   ],
+   [
+    "P85",
+    "m"
+   ]
+  ],
+  "anti-age-kit": [
+   [
+    "P8",
+    "m"
+   ],
+   [
+    "P9",
+    "m"
+   ]
+  ],
+  "after-sun-kit": [
+   [
+    "P35",
+    "m"
+   ],
+   [
+    "P36",
+    "m"
+   ]
+  ],
+  "summer-care-kit": [
+   [
+    "P73",
+    "m"
+   ],
+   [
+    "M20",
+    "f"
+   ],
+   [
+    "P74",
+    "m"
+   ]
+  ],
+  "skin-revival-duo": [
+   [
+    "P77",
+    "m"
+   ],
+   [
+    "P78",
+    "m"
+   ]
+  ],
+  "lip-care-duo": [
+   [
+    "P60",
+    "m"
+   ],
+   [
+    "P61",
+    "m"
+   ]
+  ],
+  "hydra-boost-duo": [
+   [
+    "P43",
+    "m"
+   ],
+   [
+    "P44",
+    "m"
+   ]
+  ],
+  "cream-duo": [
+   [
+    "P39",
+    "m"
+   ],
+   [
+    "P40",
+    "m"
+   ]
+  ],
+  "clear-skin-duo": [
+   [
+    "P19",
+    "m"
+   ],
+   [
+    "P20",
+    "m"
+   ]
+  ],
+  "anti-age-duo": [
+   [
+    "P37",
+    "m"
+   ],
+   [
+    "P38",
+    "m"
+   ]
+  ],
+  "makeup-prep-duo": [
+   [
+    "P64",
+    "m"
+   ],
+   [
+    "P63",
+    "m"
+   ]
+  ],
+  "teen-skin-duo": [
+   [
+    "P51",
+    "m"
+   ],
+   [
+    "P50",
+    "m"
+   ]
+  ],
+  "eye-care-duo": [
+   [
+    "P27",
+    "m"
+   ],
+   [
+    "P28",
+    "m"
+   ]
+  ],
+  "double-cleansing-duo": [
+   [
+    "P25",
+    "m"
+   ],
+   [
+    "P22",
+    "m"
+   ],
+   [
+    "P26",
+    "m"
+   ]
+  ],
+  "sun-care-duo": [
+   [
+    "P71",
+    "m"
+   ],
+   [
+    "P72",
+    "m"
+   ]
+  ],
+  "sun-guard-glow-duo": [
+   [
+    "P82",
+    "m"
+   ],
+   [
+    "P83",
+    "m"
+   ]
+  ],
+  "limited-edition-hydra-boost-duo": [
+   [
+    "S34",
+    "m"
+   ],
+   [
+    "S35",
+    "m"
+   ]
+  ],
+  "limited-edition-cream-duo": [
+   [
+    "S36",
+    "m"
+   ],
+   [
+    "S37",
+    "m"
+   ]
+  ],
+  "bura-bluewave-duo": [
+   [
+    "P18",
+    "m"
+   ],
+   [
+    "BL16",
+    "m"
+   ],
+   [
+    "BL1",
+    "f"
+   ]
+  ],
+  "jugo-seafoam-duo": [
+   [
+    "P34",
+    "m"
+   ],
+   [
+    "BL17",
+    "m"
+   ]
+  ],
+  "bonaca-sandspell-duo": [
+   [
+    "P15",
+    "m"
+   ],
+   [
+    "BL19",
+    "m"
+   ]
+  ],
+  "maestral-sunbloom-duo": [
+   [
+    "P62",
+    "m"
+   ],
+   [
+    "BL18",
+    "m"
+   ],
+   [
+    "P13",
+    "m"
+   ]
+  ],
+  "body-polish-bura-bluewave": [
+   [
+    "S6",
+    "m"
+   ]
+  ],
+  "body-polish-jugo-seafoam": [
+   [
+    "S4",
+    "m"
+   ]
+  ],
+  "body-polish-bonaca-sandspell": [
+   [
+    "S5",
+    "m"
+   ]
+  ],
+  "body-polish-maestral-sunbloom": [
+   [
+    "S7",
+    "m"
+   ]
+  ],
+  "shower-gel-bura-bluewave": [
+   [
+    "S20",
+    "m"
+   ]
+  ],
+  "shower-gel-jugo-seafoam": [
+   [
+    "S21",
+    "m"
+   ]
+  ],
+  "shower-gel-bonaca-sandspell": [
+   [
+    "S22",
+    "m"
+   ]
+  ],
+  "shower-gel-maestral-sunbloom": [
+   [
+    "S23",
+    "m"
+   ]
+  ],
+  "eye-patches": [
+   [
+    "P42",
+    "m"
+   ],
+   [
+    "P5",
+    "m"
+   ],
+   [
+    "P29",
+    "m"
+   ],
+   [
+    "P86",
+    "f"
+   ]
+  ],
+  "regenerative-sheet-masks": [
+   [
+    "P75",
+    "m"
+   ],
+   [
+    "P76",
+    "m"
+   ],
+   [
+    "M18",
+    "f"
+   ]
+  ],
+  "regenerative-cream": [
+   [
+    "P66",
+    "m"
+   ],
+   [
+    "P1",
+    "m"
+   ],
+   [
+    "P103",
+    "m"
+   ]
+  ],
+  "eye-cream": [
+   [
+    "P41",
+    "m"
+   ],
+   [
+    "P4",
+    "m"
+   ],
+   [
+    "P96",
+    "m"
+   ]
+  ],
+  "hydrating-cleanser": [
+   [
+    "P46",
+    "m"
+   ],
+   [
+    "P45",
+    "m"
+   ]
+  ],
+  "instant-revitalizing-serum": [
+   [
+    "P33",
+    "m"
+   ],
+   [
+    "P47",
+    "m"
+   ]
+  ],
+  "restorative-mist": [
+   [
+    "P49",
+    "m"
+   ],
+   [
+    "P48",
+    "m"
+   ]
+  ],
+  "rejuvenating-oil": [
+   [
+    "P68",
+    "m"
+   ],
+   [
+    "P67",
+    "m"
+   ]
+  ],
+  "lip-mask": [
+   [
+    "P59",
+    "m"
+   ],
+   [
+    "P6",
+    "m"
+   ],
+   [
+    "S18",
+    "m"
+   ],
+   [
+    "G9",
+    "f"
+   ]
+  ],
+  "harmonizing-cream": [
+   [
+    "S12",
+    "m"
+   ],
+   [
+    "S38",
+    "m"
+   ]
+  ],
+  "purifying-cleanser": [
+   [
+    "S13",
+    "m"
+   ],
+   [
+    "S19",
+    "m"
+   ]
+  ],
+  "nourishing-cleanser": [
+   [
+    "P65",
+    "m"
+   ]
+  ],
+  "clarifying-serum": [
+   [
+    "S8",
+    "m"
+   ],
+   [
+    "S9",
+    "m"
+   ]
+  ],
+  "brightening-perfecting-serum": [
+   [
+    "P16",
+    "m"
+   ],
+   [
+    "P17",
+    "m"
+   ]
+  ],
+  "vitamin-c-ritual": [
+   [
+    "P87",
+    "m"
+   ],
+   [
+    "P88",
+    "m"
+   ],
+   [
+    "M26",
+    "f"
+   ]
+  ],
+  "cleansing-balm": [
+   [
+    "P94",
+    "m"
+   ],
+   [
+    "P93",
+    "m"
+   ],
+   [
+    "M1",
+    "f"
+   ]
+  ],
+  "face-polish": [
+   [
+    "P98",
+    "m"
+   ],
+   [
+    "P97",
+    "m"
+   ]
+  ],
+  "sun-fluid-spf-50": [
+   [
+    "S39",
+    "m"
+   ],
+   [
+    "S40",
+    "m"
+   ],
+   [
+    "M10",
+    "f"
+   ]
+  ],
+  "lip-oil": [
+   [
+    "S1",
+    "m"
+   ],
+   [
+    "S2",
+    "m"
+   ],
+   [
+    "S3",
+    "f"
+   ]
+  ],
+  "gua-sha-timeless-beauty-ritual": [
+   [
+    "S10",
+    "m"
+   ],
+   [
+    "S11",
+    "m"
+   ],
+   [
+    "B12",
+    "f"
+   ]
+  ],
+  "kozmeticka-torbica": [
+   [
+    "S16",
+    "m"
+   ],
+   [
+    "S15",
+    "m"
+   ],
+   [
+    "M11",
+    "f"
+   ]
+  ]
+ },
+ "blog": {
+  "gel-za-tusiranje": "B39",
+  "lip-care-duo": "G9",
+  "stress-less-kit": "B7",
+  "primorski-zilj": "B37",
+  "dehidrirana-koza": "B13",
+  "masking": "B10",
+  "morske-alge": "B30",
+  "after-sun": "B23",
+  "vitamin-c-ljeti": "B22",
+  "ljetna-rutina": "B11"
+ },
+ "daruje": {
+  "jutarnji-ritual": "P86",
+  "darivanje-tjedna": "G10"
+ },
+ "izvori": {
+  "B10": "Blog/Facebook_post_27_01__13227_png.jpg",
+  "B11": "Blog/Green_and_Beige_Minimalist_Skincare_Product_Presentation_dfb8f21c-145d-4a22-b4aa-7ea76b4ebcbf.jpg",
+  "B12": "Blog/Gua_sha-Timeless_beauty_ritual-05_03bc1a10-dba1-4763-9274-5a4d4851ca4c.jpg",
+  "B13": "Blog/Ispucala-koza-suha-koza-i-perutava-koza-lica_593a8923-5e8b-41a6-86a8-0e2519c1156e.jpg",
+  "B22": "Blog/VITAMIN_C_b7372b64-c2a7-4ab8-b86d-6d9f64442d0e.jpg",
+  "B23": "Blog/apostolos-vamvouras-cm6Q5OFQ5w0-unsplash_939cb4a0-5e9e-4e2b-a824-1abda8da1b8f.jpg",
+  "B30": "Blog/fitoplankton_algae_800x1200_103150_jpg.jpg",
+  "B37": "Blog/pancratium-maritimum-2781710__480_f75e8370-f52a-4c17-ac01-c931e9050473.jpg",
+  "B39": "Blog/pexels-cottonbro-4612152_104534_jpg.jpg",
+  "B7": "Blog/CB5072CD-2E8F-4942-9631-3852DBB654EB_14ea645b-82e3-4fd9-bc90-f6c7789dd958.jpg",
+  "BL1": "Body line/7c4463b1494b47288faf2e3c1df23e89.thumbnail.0000000000.jpg",
+  "BL16": "Body line/Group_257.jpg",
+  "BL17": "Body line/Group_258.jpg",
+  "BL18": "Body line/Group_259.jpg",
+  "BL19": "Body line/Group_261.jpg",
+  "G10": "Giveaways/Your_paragraph_text.jpg",
+  "G9": "Giveaways/Woman_holding_a_pink_lip-shaped_mask_case.jpg",
+  "M1": "Mediji/24011-02-15LADRIA1CleansingBalm22000px.jpg",
+  "M10": "Mediji/L-Adria-Sun-Fluid-SPF-50.jpg",
+  "M11": "Mediji/LADRIA-kozmeticka-torbica-E2690-Kozmeticka-torbica-inspirirana-Jadranom-hello-magazine-hrvatska-croatia.jpg",
+  "M18": "Mediji/Sheet_masks_3.jpg",
+  "M20": "Mediji/Summer-care-KIT-E8170-E4085-Ljetni-ritual-za-zastitu-od-sunca-hidrataciju-i-osvjezavanje-koze-hello-magazine-hrvatska-croatia.jpg",
+  "M26": "Mediji/ladria-vitamin-c-serum-za-lice.jpg",
+  "P1": "Pocetna/1_-_Regenerativna_krema.jpg",
+  "P103": "Pocetna/regenerative_cream1.jpg",
+  "P13": "Pocetna/Body_duo.jpg",
+  "P15": "Pocetna/BonacaDUO_1.jpg",
+  "P16": "Pocetna/Brighteningperfectingserum.jpg",
+  "P17": "Pocetna/Brighteningperfectingserum_1.jpg",
+  "P18": "Pocetna/BuraDUO_1.jpg",
+  "P19": "Pocetna/ClearskinDUO-1.jpg",
+  "P2": "Pocetna/1_-_Stress_Less_Kit.jpg",
+  "P20": "Pocetna/ClearskinDUO-2.jpg",
+  "P22": "Pocetna/Double_Cleansing_DUO-Hydrating_7e1f1287-aae1-4c19-a18e-39b1cc55c92e.jpg",
+  "P25": "Pocetna/Double_Cleansing_DUO1_0b42bd27-b370-4ef2-8411-3457e4517c84.jpg",
+  "P26": "Pocetna/Double_Cleansing_DUO2.jpg",
+  "P27": "Pocetna/EyeCareDUO_1.jpg",
+  "P28": "Pocetna/EyeCareDUO_2.jpg",
+  "P29": "Pocetna/Eyepatches_1.jpg",
+  "P31": "Pocetna/Hydraboostkit-1.jpg",
+  "P32": "Pocetna/Hydraboostkit-2.jpg",
+  "P33": "Pocetna/Instantrevilitalizingserum1.jpg",
+  "P34": "Pocetna/JugoDUO_1.jpg",
+  "P35": "Pocetna/L_Adria-AfterSunKit1_e72ea5b9-83d8-49fc-ad34-e0f0cef1b1cc.jpg",
+  "P36": "Pocetna/L_Adria-AfterSunKit2_edeed5ba-b5ae-4f5d-a4f5-a6069d0949de.jpg",
+  "P37": "Pocetna/Ladria-Anti-ageDUO1.jpg",
+  "P38": "Pocetna/Ladria-Anti-ageDUO_2.jpg",
+  "P39": "Pocetna/Ladria-CreamDUO_1.jpg",
+  "P4": "Pocetna/2_-_Eye_cream.jpg",
+  "P40": "Pocetna/Ladria-CreamDUO_2.jpg",
+  "P41": "Pocetna/Ladria-Eyecream.jpg",
+  "P42": "Pocetna/Ladria-Eyepatches.jpg",
+  "P43": "Pocetna/Ladria-HydraBoostDUO.jpg",
+  "P44": "Pocetna/Ladria-HydraBoostDUO_2.jpg",
+  "P45": "Pocetna/Ladria-Hydrating-Cleanser-sample.jpg",
+  "P46": "Pocetna/Ladria-Hydrating-Cleanser.jpg",
+  "P47": "Pocetna/Ladria-Instant-revilitalizing-serum.jpg",
+  "P48": "Pocetna/Ladria-Restorative-mist-hover.jpg",
+  "P49": "Pocetna/Ladria-Restorative-mist.jpg",
+  "P5": "Pocetna/2_-_Eye_patches.jpg",
+  "P50": "Pocetna/Ladria-TeenSkinDUO.jpg",
+  "P51": "Pocetna/Ladria-TeenSkinDUO_2.jpg",
+  "P52": "Pocetna/Ladria-suha-koza_1.jpg",
+  "P53": "Pocetna/Ladria-suha-koza_2.jpg",
+  "P54": "Pocetna/Ladria-za-mjesovitu-do-masnu-kozu.jpg",
+  "P55": "Pocetna/Ladria-za-mjesovitu-do-suhu-kozu-sample.jpg",
+  "P56": "Pocetna/Ladria-za-mjesovitu-do-suhu-kozu.jpg",
+  "P57": "Pocetna/Ladria-za-normalnu-kozu-sample.jpg",
+  "P58": "Pocetna/Ladria-za-normalnu-kozu.jpg",
+  "P59": "Pocetna/LipMask1_e3bedd15-0b52-4110-a379-bd2ce9c10db1.jpg",
+  "P6": "Pocetna/2_-_Lip_mask.jpg",
+  "P60": "Pocetna/LipMask_LipOil1.jpg",
+  "P61": "Pocetna/LipMask_LipOil2.jpg",
+  "P62": "Pocetna/MaestralDUO_1.jpg",
+  "P63": "Pocetna/MakeUpPrepDUO-hover.jpg",
+  "P64": "Pocetna/MakeUpPrepDUO-ladria1.jpg",
+  "P65": "Pocetna/Nourishingcleanser.jpg",
+  "P66": "Pocetna/Regenerativecream_bb1e3155-b04c-4516-9071-ecfe757b7591.jpg",
+  "P67": "Pocetna/RejuvenatingOil_1.jpg",
+  "P68": "Pocetna/Rejuvenating_Oil1.jpg",
+  "P69": "Pocetna/SC_Za_masnu_kozu.jpg",
+  "P70": "Pocetna/SC_Za_mjesovitu_do_masnu_kozu_83e9324c-0335-492a-9aa0-8d2cb84a621e.jpg",
+  "P71": "Pocetna/SPF_Mist-1st_5817a843-2aa1-4381-9325-6213dc6b977c.jpg",
+  "P72": "Pocetna/SPF_Mist.jpg",
+  "P73": "Pocetna/SPF_Mist_Eye_patches-3rd.jpg",
+  "P74": "Pocetna/SPF_Mist_Eyepatches.jpg",
+  "P75": "Pocetna/Sheet_masks_1.jpg",
+  "P76": "Pocetna/Sheetmasks_2.jpg",
+  "P77": "Pocetna/SkinrevivalDUO-1.jpg",
+  "P78": "Pocetna/SkinrevivalDUO-2.jpg",
+  "P8": "Pocetna/Anti-agekit-1.jpg",
+  "P80": "Pocetna/Stresslesskit-1.jpg",
+  "P81": "Pocetna/Stresslesskit-2.jpg",
+  "P82": "Pocetna/SunGuardGlowDUO-1.jpg",
+  "P83": "Pocetna/SunGuardGlowDUO-2.jpg",
+  "P84": "Pocetna/Ultimateglowkit-1.jpg",
+  "P85": "Pocetna/Ultimateglowkit-2.jpg",
+  "P86": "Pocetna/Untitled_design_1_83e77366-fd49-4706-910c-0c2cc65c3876.jpg",
+  "P87": "Pocetna/VitaminC-phaseAB.jpg",
+  "P88": "Pocetna/VitaminC-sample.jpg",
+  "P89": "Pocetna/Zamasnukozu_fab086de-2b7a-42b1-bed0-de961651be36.jpg",
+  "P9": "Pocetna/Anti-agekit-2.jpg",
+  "P93": "Pocetna/cleansing_balm_packaging_shadow.jpg",
+  "P94": "Pocetna/cleansingbalm_shadow.jpg",
+  "P96": "Pocetna/eye_cream1.jpg",
+  "P97": "Pocetna/face_polish_packaging_shadow.jpg",
+  "P98": "Pocetna/face_polish_shadow_7df9fdaa-0292-45cc-9523-de1f6b7a3d7d.jpg",
+  "PR5": "Proizvodi/final-masna.jpg",
+  "PR6": "Proizvodi/final-mjesovita.jpg",
+  "PR7": "Proizvodi/final-suha.jpg",
+  "PR8": "Proizvodi/ver5-with_shadows.jpg",
+  "S1": "Shop/1.jpg",
+  "S10": "Shop/Gua_sha-Timeless_beauty_ritual-01.jpg",
+  "S11": "Shop/Gua_sha-Timeless_beauty_ritual-02.jpg",
+  "S12": "Shop/Harmonizingcream.jpg",
+  "S13": "Shop/Ladria-Purifying-cleanser_1.jpg",
+  "S15": "Shop/Ladria-kozmeticka-torbica-2.jpg",
+  "S16": "Shop/Ladria-kozmeticka-torbica.jpg",
+  "S18": "Shop/LipMask2.jpg",
+  "S19": "Shop/Purifyingcleanser_62f84a8e-bda1-4638-bab7-2afc98e1bb94.jpg",
+  "S2": "Shop/2.jpg",
+  "S20": "Shop/Shower_gel_Bura_1_0796ae60-d981-4e28-8937-55e39ffdc9ab.jpg",
+  "S21": "Shop/Shower_gel_Jugo_1_ecb5f4f1-2b9b-4d20-b50e-bb348b9c690c.jpg",
+  "S22": "Shop/ShowergelBonaca_1.jpg",
+  "S23": "Shop/ShowergelMaestral_1_a4570085-96b1-4a2d-b46a-7dfb07f6f56f.jpg",
+  "S24": "Shop/T_Za_masnu_kozu.jpg",
+  "S25": "Shop/T_Za_mjesovitu_do_masnu_kozu.jpg",
+  "S26": "Shop/Za_masnu_kozu2.jpg",
+  "S27": "Shop/Za_mjesovitu_do_masnu_kozu2.jpg",
+  "S28": "Shop/Za_mjesovitu_do_suhu_kozu2_1.jpg",
+  "S29": "Shop/Za_normalnu_kozu2_1.jpg",
+  "S3": "Shop/3_4c6d0121-2d3f-4997-bb53-723169360a0c.jpg",
+  "S30": "Shop/Za_suhu_kozu2.jpg",
+  "S31": "Shop/Zamjesovitudosuhukozu_3.jpg",
+  "S32": "Shop/Zanormalnukozu_1_8a0f3f7e-7518-4a4b-b664-3a4e8ee42663.jpg",
+  "S33": "Shop/Zasuhukozu_1_ce9de1ca-ae1c-43fd-8bd7-ccf64a272b12.jpg",
+  "S34": "Shop/box1-front.jpg",
+  "S35": "Shop/box1-inside.jpg",
+  "S36": "Shop/box2-front.jpg",
+  "S37": "Shop/box2-inside.jpg",
+  "S38": "Shop/harmonizing_cream1.jpg",
+  "S39": "Shop/spf1.jpg",
+  "S4": "Shop/Body_polish_Jugo_1.jpg",
+  "S40": "Shop/spf_box1.jpg",
+  "S5": "Shop/BodypolishBonaca_1.jpg",
+  "S6": "Shop/BodypolishBura_1.jpg",
+  "S7": "Shop/BodypolishMaestral_1.jpg",
+  "S8": "Shop/Clarifyingserum1.jpg",
+  "S9": "Shop/Clarifyingserum_1.jpg"
+ }
+}

@@ -1,8 +1,8 @@
-// Fotografije ambalaže: renderirane iz 3D modela (img/packshots/<id>.webp, vidi _alati/render-packshots.mjs),
-// a za proizvode bez slike stilizirana SVG ilustracija.
+// Fotografije proizvoda: prava fotografija na prozirnoj pozadini (img/proizvodi/<id>-1.webp, vidi
+// _alati/slike.mjs), a za proizvod bez fotografije stilizirana SVG ilustracija.
 // packshot(product) → <svg> string. Svi oblici (i slike) imaju dno na (200, 410) u viewBoxu 400×480.
 
-import { PACKSHOTS, PACKSHOT_VERSION } from "../data/packshots.js";
+import { photos } from "../data/products.js";
 
 let uid = 0;
 
@@ -158,19 +158,13 @@ export function packshot(product, { background = true } = {}) {
       return grads.get(color);
     },
   };
-  const cyl = (name, c) => `
-    <linearGradient id="${name}" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="${shade(c, -0.14)}"/>
-      <stop offset=".32" stop-color="${shade(c, 0.12)}"/>
-      <stop offset=".7" stop-color="${c}"/>
-      <stop offset="1" stop-color="${shade(c, -0.2)}"/>
-    </linearGradient>`;
 
-  // Renderirana fotografija ima vlastitu meku sjenu i već je umanjena za male proizvode
-  const photo = PACKSHOTS.has(product.id);
+  // Fotografija ima vlastitu meku sjenu; obrezana je na proizvod, pa joj se ovdje daje rub,
+  // a dno slike sjeda na isto mjesto kao dno SVG ambalaže (y = 410)
+  const photo = photos(product).find((f) => !f.full);
   let body;
   if (photo) {
-    body = `<image href="img/packshots/${product.id}.webp?v=${PACKSHOT_VERSION}" x="0" y="0" width="400" height="480" preserveAspectRatio="xMidYMid meet" decoding="async"/>`;
+    body = `<image href="${photo.src}" x="44" y="70" width="312" height="352" preserveAspectRatio="xMidYMax meet" decoding="async"/>`;
   } else {
     body = (SHAPES[p.shape] ?? jar)(p, g);
     if (p.small) body = `<g transform="translate(200 410) scale(.84) translate(-200 -410)">${body}</g>`;
@@ -183,6 +177,27 @@ export function packshot(product, { background = true } = {}) {
        <path d="M0 456 C 70 444, 130 468, 200 456 S 330 444, 400 456" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>`
     : "";
 
+  return packshotSvg(product, bg, photo, grads, g, body);
+}
+
+/** Jedna fotografija iz galerije proizvoda: proizvod na pozadini kartice ili fotografija preko cijelog kadra. */
+export function photoView(product, { src, full }, label = product.name) {
+  const tint = product.pack.tint;
+  const img = full
+    ? `<image href="${src}" x="0" y="0" width="400" height="480" preserveAspectRatio="xMidYMid slice" decoding="async"/>`
+    : `<rect width="400" height="480" fill="${tint}"/><circle cx="200" cy="250" r="158" fill="#fff" opacity=".38"/>
+       <image href="${src}" x="28" y="40" width="344" height="400" preserveAspectRatio="xMidYMid meet" decoding="async"/>`;
+  return `<svg class="packshot" viewBox="0 0 400 480" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid slice">${img}</svg>`;
+}
+
+function packshotSvg(product, bg, photo, grads, g, body) {
+  const cyl = (name, c) => `
+    <linearGradient id="${name}" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="${shade(c, -0.14)}"/>
+      <stop offset=".32" stop-color="${shade(c, 0.12)}"/>
+      <stop offset=".7" stop-color="${c}"/>
+      <stop offset="1" stop-color="${shade(c, -0.2)}"/>
+    </linearGradient>`;
   return `<svg class="packshot" viewBox="0 0 400 480" role="img" aria-label="${esc(product.name)}" preserveAspectRatio="xMidYMid slice">
     <defs>
       ${[...grads].map(([color, gid]) => cyl(gid, color)).join("")}

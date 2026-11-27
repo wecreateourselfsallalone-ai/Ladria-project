@@ -19,7 +19,7 @@ export function productCard(p, { tilt = true } = {}) {
       ${badges ? `<div class="card-badges">${badges}</div>` : ""}
     </a>
     <div class="card-body">
-      <div class="card-meta">${stars(p.rating)}<span class="card-reviews">${p.reviews} recenzija</span></div>
+      ${typeof p.rating === "number" ? `<div class="card-meta">${stars(p.rating)}<span class="card-reviews">${p.reviews} recenzija</span></div>` : ""}
       <h3 class="card-title"><a href="${productUrl(p)}">${p.name}</a></h3>
       <div class="card-foot">
         <span class="card-price">${formatPrice(p.price)}</span>

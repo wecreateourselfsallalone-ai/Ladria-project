@@ -19,17 +19,20 @@ js/main.js          pokreće sve
 js/lib/             env.js (uređaj, kvaliteta 3D-a), lazy.js (lazy učitavanje, vidljivost), focus.js (fokus u ladicama)
 js/core/            zajedničko: shell, header, cart, search, transitions, reveal, interactions, footer, depth
 js/data/            products.js (svi proizvodi), site.js (navigacija, footer), blog.js (članci)
-js/ui/              packshot.js (fotografija iz img/packshots ili SVG ambalaža), card.js, icons.js, cover.js (naslovnice članaka)
+js/ui/              packshot.js (prava fotografija proizvoda ili rezervna SVG ambalaža), card.js, icons.js, cover.js (naslovnice članaka)
 js/pages/<page>.js  logika pojedine stranice (body[data-page])
 js/sections/*.js    teške sekcije, lazy (data-section="ime"): hero-sea, about-ingredients
 js/three/           Three.js scene: more (hero), proizvodi, preglednik, sastojci i obala (O nama); look.js = zajednički izgled, podvodni dodatak i učitavanje bez zastoja
-img/packshots/      fotografije proizvoda renderirane iz 3D modela (generirano)
+img/proizvodi/      prave fotografije proizvoda, <id>-<n>.webp (prva je glavna, na prozirnoj pozadini)
+img/blog/, img/daruje/  naslovnice članaka i fotografije sekcije "L'ADRIA daruje"
+Ladria pictures/    izvorne fotografije koje stranica koristi (nekorištene obrisane 27. 11. 2026., ostaju u gitu) i Bocica za uron
 scena.html          samostalni prikaz scene s obale
 _izvor/             originalni dizajn iz zipa
 ```
 
 ## Konvencije
-- **Fotografije proizvoda:** nakon promjene proizvoda ili modela pokreni `node _alati/render-packshots.mjs` (uz lokalni server na :5173). Skripta renderira `img/packshots/<id>.webp` i popis `js/data/packshots.js`. Proizvod bez slike prikazuje SVG ilustraciju.
+- **Fotografije proizvoda:** popis slika po proizvodu je u `_alati/slike-mapa.json`; `node _alati/slike.mjs [id]` (uz server na :8766) iz izvornih fotografija napravi `img/proizvodi/<id>-<n>.webp` (bijela pozadina postaje prozirna, slika se obreže i smanji). U `products.js` polje `img` ima jedno slovo po slici: `m` = proizvod na prozirnoj pozadini, `f` = fotografija preko cijelog kadra. Proizvod bez slike prikazuje SVG ilustraciju.
+- **Katalog:** nazivi, cijene i opisi prema ladria.hr (27. 11. 2026.). Ocjene i recenzije su izmišljene i postoje samo za prvotni dio kataloga; proizvod bez `rating` ih ne prikazuje.
 - **Izgled 3D-a:** novi 3D predmeti koriste `js/three/look.js` (studijsko okruženje, jedno meko svjetlo, kontaktna sjena) i satenske ili mat materijale. Bez jakog clearcoata i točkastih svjetala.
 - **Proizvodi:** dodaju se samo u `js/data/products.js`. Kartice se generiraju s `data-product-grid="all | best:4 | set:KIT | ids:a,b"`.
 - **Košarica:** svaki gumb s `data-add-to-cart="id"` (ili `"id1,id2"`) dodaje proizvod uz animaciju leta. Stanje je u localStorage.
