@@ -1,4 +1,4 @@
-// Jutarnja obala: staklena bočica kreme na mokrom kamenu uz mirno more (O nama + scena.html).
+// Jutarnja obala: bočica L'ADRIA Rejuvenating Oil na mokrom kamenu uz mirno more (O nama + scena.html).
 // Kamen je klesan vapnenac (ravne plohe, stepenica, pukotine), uz more taman i mokar; voda ga
 // zapljuskuje (rub pjene koji se primiče i odmiče, blagi krugovi, svjetliji plićak uz kamen).
 // Izgled: HDR nebo kao okruženje + jedno nisko sunce iza bočice (protusvjetlo: staklo svijetli, trag
@@ -473,76 +473,94 @@ export async function createShoreScene(canvas, { env, state = { scroll: 0.5 } } 
 
   const lathe = (path, seg = 128) => new THREE.LatheGeometry(path.getPoints(16), seg);
 
+  // L'ADRIA Rejuvenating Oil (prema fotografiji img/proizvodi/rejuvenating-oil-1.webp):
+  // vitka bočica od mutnog stakla, plavo ulje do pri vrhu (dno ostaje prozirno-mutno), kromirani
+  // prsten i bijela gumena kapaljka; tisak bijeli, okomit. Ukupna visina ≈ 0,82 (staklenka je bila 0,74).
+  const R = 0.12, BODY = 0.6;
   const glassPath = new THREE.Path();
-  glassPath.moveTo(0, 0); glassPath.lineTo(0.165, 0);
-  glassPath.quadraticCurveTo(0.2, 0, 0.2, 0.035);
-  glassPath.lineTo(0.2, 0.44);
-  glassPath.quadraticCurveTo(0.2, 0.53, 0.11, 0.548);
-  glassPath.quadraticCurveTo(0.086, 0.553, 0.086, 0.58);
-  glassPath.lineTo(0.086, 0.6); glassPath.lineTo(0, 0.6);
+  glassPath.moveTo(0, 0); glassPath.lineTo(R - 0.022, 0);
+  glassPath.quadraticCurveTo(R, 0, R, 0.024);
+  glassPath.lineTo(R, BODY - 0.03);
+  glassPath.quadraticCurveTo(R, BODY, R - 0.032, BODY);
+  glassPath.lineTo(0.05, BODY); glassPath.lineTo(0.05, BODY + 0.03); glassPath.lineTo(0, BODY + 0.03);
 
   const fineH = fbmField(256, 16, 4, 5);
-  const glassRough = canvasTex(256, (x, y, i) => [0, (0.24 + 0.1 * fineH[i]) * 255, 0], false, 2);
+  const glassRough = canvasTex(256, (x, y, i) => [0, (0.3 + 0.1 * fineH[i]) * 255, 0], false, 2);
   const glass = new THREE.Mesh(lathe(glassPath), new THREE.MeshPhysicalMaterial({
-    color: '#e6eeec', metalness: 0, roughness: 1, roughnessMap: glassRough, // mutno, satinirano staklo
-    transmission: 1, thickness: 0.35, ior: 1.5,
-    attenuationColor: new THREE.Color(TEAL).lerp(new THREE.Color(SAND), 0.5), attenuationDistance: 1.2,
+    color: '#e8f0f1', metalness: 0, roughness: 1, roughnessMap: glassRough, // mutno, satinirano staklo
+    transmission: 1, thickness: 0.2, ior: 1.5,
+    attenuationColor: new THREE.Color('#9fc9d2'), attenuationDistance: 1.0,
     specularIntensity: 0.5, envMapIntensity: 0.8,
   }));
   glass.castShadow = true;
   bottle.add(glass);
 
-  // krema unutra: debelo stakleno dno i prazan prostor ispod ramena da se vidi da je staklo
-  const creamPath = new THREE.Path();
-  creamPath.moveTo(0, 0.07); creamPath.lineTo(0.14, 0.07);
-  creamPath.quadraticCurveTo(0.178, 0.07, 0.178, 0.11);
-  creamPath.lineTo(0.178, 0.38); creamPath.lineTo(0, 0.38);
-  const cream = new THREE.Mesh(lathe(creamPath, 96), new THREE.MeshStandardMaterial({ color: SAND, roughness: 0.85 }));
-  bottle.add(cream);
+  // ulje: duboka morska plava, od debelog staklenog dna do ramena
+  const oilPath = new THREE.Path();
+  oilPath.moveTo(0, 0.075); oilPath.lineTo(R - 0.03, 0.075);
+  oilPath.quadraticCurveTo(R - 0.012, 0.075, R - 0.012, 0.1);
+  oilPath.lineTo(R - 0.012, BODY - 0.04); oilPath.lineTo(0, BODY - 0.04);
+  const oil = new THREE.Mesh(lathe(oilPath, 96), new THREE.MeshStandardMaterial({ color: '#17708a', roughness: 0.55, metalness: 0 }));
+  bottle.add(oil);
 
-  // mat bijeli čep
-  const capPath = new THREE.Path();
-  capPath.moveTo(0, 0.575); capPath.lineTo(0.093, 0.575);
-  capPath.quadraticCurveTo(0.101, 0.575, 0.101, 0.585);
-  capPath.lineTo(0.101, 0.728);
-  capPath.quadraticCurveTo(0.101, 0.742, 0.086, 0.742);
-  capPath.lineTo(0, 0.742);
+  // kromirani prsten (u dvije stepenice, kao na fotografiji)
+  // nebo je svijetlo i jednolično, pa je svijetli krom izgledao kao bijela plastika: tamniji metal
+  const chrome = new THREE.MeshStandardMaterial({ color: '#8f989e', metalness: 1, roughness: 0.14, envMapIntensity: 1.2 });
+  const ringPath = new THREE.Path();
+  ringPath.moveTo(0, BODY - 0.002); ringPath.lineTo(0.064, BODY - 0.002);
+  ringPath.quadraticCurveTo(0.07, BODY - 0.002, 0.07, BODY + 0.008);
+  ringPath.lineTo(0.07, BODY + 0.06); ringPath.lineTo(0.064, BODY + 0.064);
+  ringPath.lineTo(0.06, BODY + 0.064); ringPath.lineTo(0.06, BODY + 0.092);
+  ringPath.quadraticCurveTo(0.06, BODY + 0.1, 0.052, BODY + 0.1); ringPath.lineTo(0, BODY + 0.1);
+  const ring = new THREE.Mesh(lathe(ringPath), chrome);
+  ring.castShadow = true;
+  bottle.add(ring);
+
+  // bijela mat gumena kapaljka sa zaobljenim vrhom
+  const bulbPath = new THREE.Path();
+  bulbPath.moveTo(0, BODY + 0.098); bulbPath.lineTo(0.046, BODY + 0.098);
+  bulbPath.lineTo(0.044, BODY + 0.13);
+  bulbPath.quadraticCurveTo(0.05, BODY + 0.2, 0.046, BODY + 0.215);
+  bulbPath.quadraticCurveTo(0.04, BODY + 0.232, 0, BODY + 0.232);
   const capBump = canvasTex(256, (x, y, i) => { const v = fineH[i] * 255; return [v, v, v]; }, false, 3);
-  const cap = new THREE.Mesh(lathe(capPath), new THREE.MeshStandardMaterial({
-    color: '#ece7de', roughness: 0.78, metalness: 0, bumpMap: capBump, bumpScale: 0.6,
+  const bulb = new THREE.Mesh(lathe(bulbPath), new THREE.MeshStandardMaterial({
+    color: '#eef0ef', roughness: 0.85, metalness: 0, bumpMap: capBump, bumpScale: 0.4,
   }));
-  cap.castShadow = cap.receiveShadow = true;
-  bottle.add(cap);
+  bulb.castShadow = bulb.receiveShadow = true;
+  bottle.add(bulb);
 
-  // etiketa (tisak na staklu)
+  // tisak na staklu: bijeli, okomit (čita se odozdo prema gore), kao na pravoj bočici
+  const LABEL_ARC = 1.7, LABEL_H = 0.5;
   function labelTexture() {
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 800;
+    const W = 512, H = Math.round((W * LABEL_H) / (R * LABEL_ARC));
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
     const x = c.getContext('2d');
-    x.fillStyle = x.strokeStyle = NAVY; x.textAlign = 'center'; x.textBaseline = 'middle';
-    // U kadru 16:7 natpis je visok desetak piksela: tanki potezi Cormoranta 500 su se pri tom smanjenju
-    // stopili sa staklom (izmjereno 2,2:1). Zato deblji rez, veća slova i tanak obrub koji podeblja
-    // najtanje poteze (izmjereno 3,9:1). Odsjaj okoline na tisku nije bio uzrok (provjereno uživo).
-    if ('letterSpacing' in x) x.letterSpacing = '20px';
-    x.font = '600 176px "Cormorant", "Cormorant Garamond", Georgia, serif';
+    x.fillStyle = x.strokeStyle = '#f5f7f7';
+    x.translate(W / 2, H / 2);
+    x.rotate(-Math.PI / 2); // x os ide prema vrhu bočice, y prema desno
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    // natpis je u kadru malen: deblji rez i tanak obrub, da tanki potezi Cormoranta ne nestanu
+    let size = 200;
+    x.font = `600 ${size}px "Cormorant", "Cormorant Garamond", Georgia, serif`;
+    if ('letterSpacing' in x) x.letterSpacing = '8px';
+    const want = H * 0.84, w = x.measureText("L'ADRIA").width;
+    if (w > 0) { size *= want / w; x.font = `600 ${size}px "Cormorant", "Cormorant Garamond", Georgia, serif`; }
     x.lineWidth = 3; x.lineJoin = 'round';
-    x.fillText("L'ADRIA", 522, 330);
-    x.strokeText("L'ADRIA", 522, 330);
-    x.fillRect(452, 446, 120, 4);
-    if ('letterSpacing' in x) x.letterSpacing = '10px';
-    x.font = '600 46px Inter, "Helvetica Neue", Arial, sans-serif';
-    x.fillText('HIDRATANTNA KREMA', 517, 524);
-    x.font = '600 38px Inter, "Helvetica Neue", Arial, sans-serif';
-    x.fillText('50 ml', 517, 604);
+    x.fillText("L'ADRIA", 0, W * 0.06);
+    x.strokeText("L'ADRIA", 0, W * 0.06);
+    if ('letterSpacing' in x) x.letterSpacing = '12px';
+    x.font = `600 ${Math.round(size * 0.2)}px Inter, "Helvetica Neue", Arial, sans-serif`;
+    x.fillText('REJUVENATING OIL', H * 0.08, W * 0.06 + size * 0.3);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
     return t;
   }
   const label = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.2018, 0.2018, 0.22, 96, 1, true, -0.7, 1.4),
-    new THREE.MeshStandardMaterial({ map: labelTexture(), transparent: true, roughness: 0.75, metalness: 0, depthWrite: false })
+    new THREE.CylinderGeometry(R + 0.0015, R + 0.0015, LABEL_H, 96, 1, true, -LABEL_ARC / 2, LABEL_ARC),
+    new THREE.MeshStandardMaterial({ map: labelTexture(), transparent: true, roughness: 0.6, metalness: 0, depthWrite: false })
   );
-  label.position.y = 0.25;
-  label.rotation.y = -0.3; // okrenuta prema kameri
+  label.position.y = 0.075 + LABEL_H / 2;
+  label.rotation.y = -0.3; // okrenut prema kameri
   bottle.add(label);
 
   /* ---------- Kamera ---------- */
